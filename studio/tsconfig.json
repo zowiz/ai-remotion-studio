@@ -11,9 +11,10 @@
     "esModuleInterop": true,
     "allowSyntheticDefaultImports": true,
     "baseUrl": ".",
+    "typeRoots": ["./node_modules/@types"],
     "paths": {
-      "react": ["node_modules/react"],
-      "react/*": ["node_modules/react/*"],
+      "react": ["node_modules/@types/react/index.d.ts"],
+      "react/*": ["node_modules/@types/react/*"],
       "remotion": ["node_modules/remotion"],
       "remotion/*": ["node_modules/remotion/*"]
     }
