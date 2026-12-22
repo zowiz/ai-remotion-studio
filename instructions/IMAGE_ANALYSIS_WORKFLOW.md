@@ -13,7 +13,9 @@ Before analysis:
 
 ## Pass 1 — Whole-image composition
 Describe:
-- canvas dimensions and aspect ratio;
+- source dimensions and aspect ratio;
+- fixed output canvas: 1080 × 1520 pixels at 30 fps;
+- how the source composition will be adapted to the target canvas;
 - background and overall visual treatment;
 - major regions or panels and their approximate bounds;
 - primary focal point and reading order;
