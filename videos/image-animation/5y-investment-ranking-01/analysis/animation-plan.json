@@ -1,0 +1,555 @@
+{
+  "schemaVersion": "1.0",
+  "videoId": "5y-investment-ranking-01",
+  "source": {
+    "filename": "Gemini_Generated_Image_a124ef4a11894e65.webp",
+    "width": 756,
+    "height": 1344,
+    "aspectRatio": "9:16",
+    "orientation": "portrait"
+  },
+  "composition": {
+    "summary": "Seven-row investment leaderboard adapted from 9:16 to the fixed 1080x1520 canvas. The full composition is recreated from editable elements, not scaled as a single image.",
+    "readingOrder": [
+      "title-main",
+      "title-subtitle",
+      "rank-row-01",
+      "rank-row-02",
+      "rank-row-03",
+      "rank-row-04",
+      "rank-row-05",
+      "rank-row-06",
+      "rank-row-07",
+      "comparison-strip"
+    ],
+    "background": "Use the existing shared studio background.",
+    "dominantColors": [
+      "#171719",
+      "#FFFFFF",
+      "#E5E7EB",
+      "#D92D32",
+      "#E87524",
+      "#2875B9"
+    ],
+    "safeAreaNotes": "No special safe-area system is applied. Positions are composed for the complete 1080x1520 canvas."
+  },
+  "textAndData": [
+    {
+      "id": "title-main",
+      "text": "5 Saal Mein ₹1 Lakh Ki Value (भारत में)",
+      "language": "hi-Latn+hi",
+      "role": "headline",
+      "confidence": "high",
+      "notes": "Mixed Latin/Hindi heading."
+    },
+    {
+      "id": "title-subtitle",
+      "text": "5Y Lumpsum · Direct/Benchmark · Dec 2026",
+      "language": "en",
+      "role": "subtitle",
+      "confidence": "medium",
+      "notes": "Transcribed from the visible subtitle."
+    },
+    {
+      "id": "row-01",
+      "text": "Small Cap Mutual Funds — ₹2.70 Lakh (22.0% · 2.70x)",
+      "language": "en",
+      "role": "data-row",
+      "confidence": "high",
+      "notes": ""
+    },
+    {
+      "id": "row-02",
+      "text": "Mid Cap Mutual Funds — ₹2.54 Lakh (20.5% · 2.54x)",
+      "language": "en",
+      "role": "data-row",
+      "confidence": "high",
+      "notes": ""
+    },
+    {
+      "id": "row-03",
+      "text": "Silver — ₹2.22 Lakh (17.3% · 2.22x)",
+      "language": "en",
+      "role": "data-row",
+      "confidence": "high",
+      "notes": ""
+    },
+    {
+      "id": "row-04",
+      "text": "Gold — ₹2.08 Lakh (15.8% · 2.08x)",
+      "language": "en",
+      "role": "data-row",
+      "confidence": "high",
+      "notes": ""
+    },
+    {
+      "id": "row-05",
+      "text": "Nifty 50 Index — ₹1.98 Lakh (14.6% · 1.98x)",
+      "language": "en",
+      "role": "data-row",
+      "confidence": "high",
+      "notes": ""
+    },
+    {
+      "id": "row-06",
+      "text": "Large Cap Mutual Funds — ₹1.94 Lakh (14.2% · 1.94x)",
+      "language": "en",
+      "role": "data-row",
+      "confidence": "high",
+      "notes": ""
+    },
+    {
+      "id": "row-07",
+      "text": "Bank FD (Pre-Tax) — ₹1.40 Lakh (7.0% · 1.40x)",
+      "language": "en",
+      "role": "data-row",
+      "confidence": "high",
+      "notes": ""
+    },
+    {
+      "id": "comparison-strip",
+      "text": "Top vs FD Gap: +₹1.30 Lakh · Base: ₹1,00,000",
+      "language": "en",
+      "role": "annotation",
+      "confidence": "high",
+      "notes": ""
+    },
+    {
+      "id": "footer-disclaimer",
+      "text": "[unclear]",
+      "language": "en",
+      "role": "disclaimer",
+      "confidence": "low",
+      "notes": "Tiny footer text cannot be reliably transcribed."
+    }
+  ],
+  "elements": [
+    {
+      "id": "title-main",
+      "description": "Main headline",
+      "kind": "text",
+      "bounds": {
+        "x": 0.055,
+        "y": 0.055,
+        "width": 0.89,
+        "height": 0.065
+      },
+      "implementation": "html-text",
+      "classification": "static",
+      "parentId": null,
+      "confidence": "high",
+      "visualProperties": {
+        "fill": [
+          "#171719"
+        ],
+        "stroke": null,
+        "typography": "large bold",
+        "shape": null
+      },
+      "notes": "Reflowed to fit wider target canvas."
+    },
+    {
+      "id": "title-subtitle",
+      "description": "Benchmark subtitle",
+      "kind": "text",
+      "bounds": {
+        "x": 0.055,
+        "y": 0.125,
+        "width": 0.89,
+        "height": 0.04
+      },
+      "implementation": "html-text",
+      "classification": "static",
+      "parentId": null,
+      "confidence": "medium",
+      "visualProperties": {
+        "fill": [
+          "#6B7280"
+        ],
+        "stroke": null,
+        "typography": "medium",
+        "shape": null
+      },
+      "notes": ""
+    },
+    {
+      "id": "rank-row-01",
+      "description": "Leaderboard card row 1",
+      "kind": "composite",
+      "bounds": {
+        "x": 0.037,
+        "y": 0.215,
+        "width": 0.926,
+        "height": 0.085
+      },
+      "implementation": "group",
+      "classification": "animation-candidate",
+      "parentId": null,
+      "confidence": "high",
+      "visualProperties": {
+        "fill": [
+          "#FFFFFF",
+          "#D92D32"
+        ],
+        "stroke": "#DDE2E7",
+        "typography": "dark label and bold value",
+        "shape": "wide rounded card"
+      },
+      "notes": "Card, text, icon and progress bar are separately editable."
+    },
+    {
+      "id": "rank-row-02",
+      "description": "Leaderboard card row 2",
+      "kind": "composite",
+      "bounds": {
+        "x": 0.037,
+        "y": 0.31,
+        "width": 0.926,
+        "height": 0.085
+      },
+      "implementation": "group",
+      "classification": "animation-candidate",
+      "parentId": null,
+      "confidence": "high",
+      "visualProperties": {
+        "fill": [
+          "#FFFFFF",
+          "#E87524"
+        ],
+        "stroke": "#DDE2E7",
+        "typography": "dark label and bold value",
+        "shape": "wide rounded card"
+      },
+      "notes": "Card, text, icon and progress bar are separately editable."
+    },
+    {
+      "id": "rank-row-03",
+      "description": "Leaderboard card row 3",
+      "kind": "composite",
+      "bounds": {
+        "x": 0.037,
+        "y": 0.405,
+        "width": 0.926,
+        "height": 0.085
+      },
+      "implementation": "group",
+      "classification": "animation-candidate",
+      "parentId": null,
+      "confidence": "high",
+      "visualProperties": {
+        "fill": [
+          "#FFFFFF",
+          "#E87524"
+        ],
+        "stroke": "#DDE2E7",
+        "typography": "dark label and bold value",
+        "shape": "wide rounded card"
+      },
+      "notes": "Card, text, icon and progress bar are separately editable."
+    },
+    {
+      "id": "rank-row-04",
+      "description": "Leaderboard card row 4",
+      "kind": "composite",
+      "bounds": {
+        "x": 0.037,
+        "y": 0.5,
+        "width": 0.926,
+        "height": 0.085
+      },
+      "implementation": "group",
+      "classification": "animation-candidate",
+      "parentId": null,
+      "confidence": "high",
+      "visualProperties": {
+        "fill": [
+          "#FFFFFF",
+          "#2875B9"
+        ],
+        "stroke": "#DDE2E7",
+        "typography": "dark label and bold value",
+        "shape": "wide rounded card"
+      },
+      "notes": "Card, text, icon and progress bar are separately editable."
+    },
+    {
+      "id": "rank-row-05",
+      "description": "Leaderboard card row 5",
+      "kind": "composite",
+      "bounds": {
+        "x": 0.037,
+        "y": 0.595,
+        "width": 0.926,
+        "height": 0.085
+      },
+      "implementation": "group",
+      "classification": "animation-candidate",
+      "parentId": null,
+      "confidence": "high",
+      "visualProperties": {
+        "fill": [
+          "#FFFFFF",
+          "#2875B9"
+        ],
+        "stroke": "#DDE2E7",
+        "typography": "dark label and bold value",
+        "shape": "wide rounded card"
+      },
+      "notes": "Card, text, icon and progress bar are separately editable."
+    },
+    {
+      "id": "rank-row-06",
+      "description": "Leaderboard card row 6",
+      "kind": "composite",
+      "bounds": {
+        "x": 0.037,
+        "y": 0.69,
+        "width": 0.926,
+        "height": 0.085
+      },
+      "implementation": "group",
+      "classification": "animation-candidate",
+      "parentId": null,
+      "confidence": "high",
+      "visualProperties": {
+        "fill": [
+          "#FFFFFF",
+          "#2875B9"
+        ],
+        "stroke": "#DDE2E7",
+        "typography": "dark label and bold value",
+        "shape": "wide rounded card"
+      },
+      "notes": "Card, text, icon and progress bar are separately editable."
+    },
+    {
+      "id": "rank-row-07",
+      "description": "Leaderboard card row 7",
+      "kind": "composite",
+      "bounds": {
+        "x": 0.037,
+        "y": 0.785,
+        "width": 0.926,
+        "height": 0.085
+      },
+      "implementation": "group",
+      "classification": "animation-candidate",
+      "parentId": null,
+      "confidence": "high",
+      "visualProperties": {
+        "fill": [
+          "#FFFFFF",
+          "#2875B9"
+        ],
+        "stroke": "#DDE2E7",
+        "typography": "dark label and bold value",
+        "shape": "wide rounded card"
+      },
+      "notes": "Card, text, icon and progress bar are separately editable."
+    },
+    {
+      "id": "comparison-strip",
+      "description": "Bottom comparison annotation",
+      "kind": "composite",
+      "bounds": {
+        "x": 0.055,
+        "y": 0.895,
+        "width": 0.89,
+        "height": 0.055
+      },
+      "implementation": "group",
+      "classification": "animation-candidate",
+      "parentId": null,
+      "confidence": "high",
+      "visualProperties": {
+        "fill": [
+          "#F8FAFB"
+        ],
+        "stroke": "#DDE2E7",
+        "typography": "centered",
+        "shape": "rounded rectangle"
+      },
+      "notes": ""
+    },
+    {
+      "id": "footer-disclaimer",
+      "description": "Tiny source disclaimer",
+      "kind": "text",
+      "bounds": {
+        "x": 0.08,
+        "y": 0.96,
+        "width": 0.84,
+        "height": 0.025
+      },
+      "implementation": "html-text",
+      "classification": "unresolved",
+      "parentId": null,
+      "confidence": "low",
+      "visualProperties": {
+        "fill": [
+          "#6B7280"
+        ],
+        "stroke": null,
+        "typography": "very small",
+        "shape": null
+      },
+      "notes": "Not reproduced because exact wording is illegible."
+    }
+  ],
+  "references": [],
+  "uncertainties": [
+    {
+      "elementId": "footer-disclaimer",
+      "issue": "Tiny footer text is not reliably legible.",
+      "impact": "Exact disclaimer wording could be misstated.",
+      "resolution": "Leave it out unless a higher-resolution source is supplied."
+    }
+  ],
+  "animationPlan": {
+    "durationSeconds": 8.5,
+    "durationFrames": 255,
+    "fps": 30,
+    "finalHold": {
+      "startFrame": 150,
+      "endFrame": 255
+    },
+    "motions": [
+      {
+        "elementId": "title-main",
+        "action": "fade-in",
+        "reason": "Establish the subject immediately.",
+        "startFrame": 0,
+        "endFrame": 18,
+        "from": "opacity 0",
+        "to": "opacity 1",
+        "easing": "ease-out",
+        "notes": ""
+      },
+      {
+        "elementId": "title-subtitle",
+        "action": "fade-in",
+        "reason": "Reveal benchmark context after the headline.",
+        "startFrame": 8,
+        "endFrame": 24,
+        "from": "opacity 0",
+        "to": "opacity 1",
+        "easing": "ease-out",
+        "notes": ""
+      },
+      {
+        "elementId": "rank-row-01",
+        "action": "slide",
+        "reason": "Guide attention through the leaderboard in rank order.",
+        "startFrame": 18,
+        "endFrame": 42,
+        "from": "opacity 0; y +18px",
+        "to": "opacity 1; y 0",
+        "easing": "ease-out",
+        "notes": "The associated bar grows from zero to its final proportional width."
+      },
+      {
+        "elementId": "rank-row-02",
+        "action": "slide",
+        "reason": "Guide attention through the leaderboard in rank order.",
+        "startFrame": 29,
+        "endFrame": 53,
+        "from": "opacity 0; y +18px",
+        "to": "opacity 1; y 0",
+        "easing": "ease-out",
+        "notes": "The associated bar grows from zero to its final proportional width."
+      },
+      {
+        "elementId": "rank-row-03",
+        "action": "slide",
+        "reason": "Guide attention through the leaderboard in rank order.",
+        "startFrame": 40,
+        "endFrame": 64,
+        "from": "opacity 0; y +18px",
+        "to": "opacity 1; y 0",
+        "easing": "ease-out",
+        "notes": "The associated bar grows from zero to its final proportional width."
+      },
+      {
+        "elementId": "rank-row-04",
+        "action": "slide",
+        "reason": "Guide attention through the leaderboard in rank order.",
+        "startFrame": 51,
+        "endFrame": 75,
+        "from": "opacity 0; y +18px",
+        "to": "opacity 1; y 0",
+        "easing": "ease-out",
+        "notes": "The associated bar grows from zero to its final proportional width."
+      },
+      {
+        "elementId": "rank-row-05",
+        "action": "slide",
+        "reason": "Guide attention through the leaderboard in rank order.",
+        "startFrame": 62,
+        "endFrame": 86,
+        "from": "opacity 0; y +18px",
+        "to": "opacity 1; y 0",
+        "easing": "ease-out",
+        "notes": "The associated bar grows from zero to its final proportional width."
+      },
+      {
+        "elementId": "rank-row-06",
+        "action": "slide",
+        "reason": "Guide attention through the leaderboard in rank order.",
+        "startFrame": 73,
+        "endFrame": 97,
+        "from": "opacity 0; y +18px",
+        "to": "opacity 1; y 0",
+        "easing": "ease-out",
+        "notes": "The associated bar grows from zero to its final proportional width."
+      },
+      {
+        "elementId": "rank-row-07",
+        "action": "slide",
+        "reason": "Guide attention through the leaderboard in rank order.",
+        "startFrame": 84,
+        "endFrame": 108,
+        "from": "opacity 0; y +18px",
+        "to": "opacity 1; y 0",
+        "easing": "ease-out",
+        "notes": "The associated bar grows from zero to its final proportional width."
+      },
+      {
+        "elementId": "comparison-strip",
+        "action": "fade-in",
+        "reason": "Summarise the gap after the ranking is visible.",
+        "startFrame": 118,
+        "endFrame": 140,
+        "from": "opacity 0; y +10px",
+        "to": "opacity 1; y 0",
+        "easing": "ease-out",
+        "notes": ""
+      }
+    ],
+    "staticElementIds": [
+      "title-main",
+      "title-subtitle"
+    ],
+    "omittedMotion": [
+      {
+        "elementId": "footer-disclaimer",
+        "reason": "Text is unresolved and not included in the rendered scene."
+      }
+    ]
+  },
+  "implementationNotes": {
+    "fontRequirements": [
+      "Google Sans",
+      "Noto Sans Devanagari"
+    ],
+    "iconRequirements": [
+      "Simple Unicode glyphs for this first test; replace with approved icon assets if needed."
+    ],
+    "assetRequirements": [
+      "Existing shared studio background asset"
+    ],
+    "knownLimitations": [
+      "Source image itself must be added to source/original-image.webp locally; see source/README.md.",
+      "Tiny footer disclaimer omitted due legibility."
+    ]
+  }
+}
