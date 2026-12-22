@@ -12,6 +12,9 @@ videos/
     <video-id>/
       README.md
       video-config.ts
+      analysis/
+        image-analysis.md
+        animation-plan.json
       source/
         original-image.<ext>
       scenes/
@@ -21,18 +24,23 @@ videos/
       recreation-report.md
 ```
 
-Additional scene/component files may be added inside this video folder when needed. Do not modify shared studio files for a normal video request.
+Additional scene/component files may be added inside this video folder when needed. Do not modify shared studio files for a normal video request. Use `IMAGE_ANALYSIS_WORKFLOW.md` and `ANIMATION_PLAN_SCHEMA.md` to produce the analysis artefacts.
 
 ## Required analysis before code
 
-Provide an analysis with:
+Create `analysis/image-analysis.md` and `analysis/animation-plan.json` before generating TSX.
+
+The human-readable analysis must include:
 - source image dimensions and aspect ratio;
 - overall layout and reading order;
 - exact visible text and numeric values, preserving language and punctuation;
 - inventory of visual elements and their approximate positions/proportions;
 - colour and typography observations;
 - unclear or unreadable details, explicitly marked;
-- relevant reference images consulted and what was borrowed from them.
+- relevant reference images actually inspected and what was borrowed from them;
+- confidence and distinction between observed facts and estimates.
+
+The structured plan must conform to `ANIMATION_PLAN_SCHEMA.md`. It must include unique element IDs, normalised bounds, element classification, reference paths, uncertainties, motion decisions, frame timing, static elements, and a final readable hold.
 
 Separate observed facts from interpretation. Never invent missing text, data, logos, or source attributions.
 
@@ -76,9 +84,10 @@ Include:
 2. Recreated elements and implementation type.
 3. Text/data fidelity notes.
 4. Fonts and icon sources.
-5. Animation sequence and timing.
-6. Static elements.
-7. Deviations, limitations, and unresolved ambiguities.
+5. References actually inspected.
+6. Animation sequence and timing.
+7. Static elements.
+8. Deviations, limitations, and unresolved ambiguities.
 
 ## Completion response
 Return:
