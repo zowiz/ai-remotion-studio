@@ -38,11 +38,16 @@ The human-readable analysis must include:
 - colour and typography observations;
 - unclear or unreadable details, explicitly marked;
 - relevant reference images actually inspected and what was borrowed from them;
-- confidence and distinction between observed facts and estimates.
+- confidence and distinction between observed facts and estimates;
+- source-to-output aspect-ratio adaptation decisions.
 
 The structured plan must conform to `ANIMATION_PLAN_SCHEMA.md`. It must include unique element IDs, normalised bounds, element classification, reference paths, uncertainties, motion decisions, frame timing, static elements, and a final readable hold.
 
 Separate observed facts from interpretation. Never invent missing text, data, logos, or source attributions.
+
+## Standard canvas adaptation rule
+
+The output canvas is always 1080 × 1520 at 30 fps. If a source image has a different aspect ratio, **recreate and recompose its contents for the target canvas**. Do not stretch, crop, letterbox, or scale the complete source image as a shortcut. Preserve the source's information, visual identity, hierarchy, and relationships while adapting element dimensions, spacing, alignment, and text wrapping to the target canvas. Apply this rule to every project by default. If the source already matches the target ratio, preserve its composition on the same fixed canvas.
 
 ## Required animation plan
 
@@ -57,6 +62,7 @@ For each animated element, state:
 Also list important elements that remain static and explain any intentional omissions. The final composition must remain readable for an adequate hold.
 
 ## video-config.ts
+
 Export a typed configuration containing, at minimum:
 - unique video ID;
 - composition width and height (1080 × 1520);
@@ -81,13 +87,14 @@ Choose a duration in the 3–9 second range based on complexity and reading time
 ## recreation-report.md
 Include:
 1. Source image summary.
-2. Recreated elements and implementation type.
-3. Text/data fidelity notes.
-4. Fonts and icon sources.
-5. References actually inspected.
-6. Animation sequence and timing.
-7. Static elements.
-8. Deviations, limitations, and unresolved ambiguities.
+2. Source-to-output aspect-ratio adaptation and layout decisions.
+3. Recreated elements and implementation type.
+4. Text/data fidelity notes.
+5. Fonts and icon sources.
+6. References actually inspected.
+7. Animation sequence and timing.
+8. Static elements.
+9. Deviations, limitations, and unresolved ambiguities.
 
 ## Completion response
 Return:
