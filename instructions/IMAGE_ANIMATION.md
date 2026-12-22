@@ -2,21 +2,33 @@
 
 The user uploads a still image. Recreate its content in Remotion as editable graphics; do not simply animate the source image as a whole.
 
-## Analyse
-Record all visible text, values, labels, icons, chart geometry, colours, alignments, spacing, and hierarchy. Do not guess unclear text: flag it.
+## Mandatory workflow
+1. Follow `IMAGE_ANALYSIS_WORKFLOW.md` to inspect and document the source image before writing code.
+2. Use `ANIMATION_PLAN_SCHEMA.md` to create a structured analysis and animation plan with stable element IDs, normalised bounds, confidence, and frame timing.
+3. Review material ambiguities with the user before code generation.
+4. Recreate the source composition with editable text, SVG, shapes, and suitable assets. Keep the original image in `source/` for comparison only.
+5. Animate only selected elements whose movement improves comprehension. Keep the rest still and preserve a readable final hold.
+6. Generate the complete video-specific project in `videos/image-animation/<video-id>/`; do not modify shared studio infrastructure.
+7. Create `recreation-report.md` and include the analysis/plan artefacts or a clear summary of them.
 
-## Recreate
-Use editable HTML text, SVG, and shapes wherever practical. Use real image assets for elements where recreation would materially reduce fidelity. Keep the original image in `source/` for comparison only.
+## Analysis
+Record dimensions, layout, reading order, exact visible text and values, labels, icons, chart geometry, colours, alignments, spacing, and hierarchy. Distinguish observations from estimates. Do not guess unclear text or data; flag it and record confidence.
 
-## Animate
-Select only elements whose movement improves comprehension. Keep the rest still. Preserve a readable final hold.
+## References
+Inspect actual relevant reference images, not only filenames or index descriptions. Record the exact paths inspected and the visual properties used. If the relevant source reference is not present, say so and treat any new treatment as a proposed design decision.
 
 ## Duration
-Default 5–7 seconds; allowed range 3–9 seconds, selected according to complexity and reading time.
+Default 5–7 seconds; allowed range 3–9 seconds, selected according to complexity and reading time. Use integer frame timing at 30 fps and retain a final readable hold.
 
 ## Report
 Create `recreation-report.md` with:
-- recreated elements and any omitted/altered details;
+- source image summary and dimensions;
+- recreated elements and implementation type;
+- exact text/data fidelity notes;
+- references actually inspected;
 - fonts and icon sources;
-- animation sequence and timing;
-- fidelity limitations or unresolved ambiguities.
+- animation sequence, element IDs, and frame timing;
+- static elements and why they remain static;
+- fidelity limitations, confidence concerns, and unresolved ambiguities.
+
+Local previewing and rendering are performed by the user's Windows environment. Do not claim they were completed by the AI engine.
