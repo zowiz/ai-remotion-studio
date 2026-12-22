@@ -46,5 +46,7 @@ Provide the changed file paths, a concise recreation report, known fidelity limi
 - `VISUAL_STYLE.md`: visual direction and brand styling.
 - `ANIMATION_RULES.md`: motion principles and timing.
 - `IMAGE_ANIMATION.md`: Phase 1 image recreation details.
+- `IMAGE_ANALYSIS_WORKFLOW.md`: mandatory source-image inspection, element inventory, confidence, reference review, and analysis gate.
+- `ANIMATION_PLAN_SCHEMA.md`: common structured schema and validation rules for animation plans.
 - `REFERENCE_USAGE.md`: how to inspect and apply visual references.
 - `CODE_GENERATION_RULES.md`: Remotion code and project boundaries.
