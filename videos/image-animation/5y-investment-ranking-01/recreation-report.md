@@ -28,7 +28,7 @@ The 756 × 1344 (9:16) source is recomposed for the wider 1080 × 1520 canvas. T
 - All seven visible labels and numeric values are transcribed from the source.
 - Bar lengths are represented proportionally to the displayed final values, with ₹2.70 Lakh as the maximum.
 - Simple glyph icons are used as editable placeholders; exact source icon artwork is not reproduced.
-- The tiny disclaimer at the bottom is omitted because its exact wording is not legible enough to transcribe confidently.
+- The bottom disclaimer is included using the exact wording supplied by the user: `Past performance, future returns की guarantee नहीं होती है`.
 - No repository reference images were available for this pass; the uploaded image is the sole visual reference.
 
 ## Local validation status
