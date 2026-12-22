@@ -30,7 +30,6 @@ The user synchronises the repository, opens Remotion Studio when desired, and re
 - Do not require a particular model vendor, API, SDK, or proprietary feature.
 - Do not hard-code ChatGPT- or Gemini-specific assumptions into project files.
 - Keep all production rules in repository documents that can be supplied to either model.
-- Give each model the same source image, relevant reference images, and instruction set when comparing outputs.
 - Both models must follow the same output contract and project structure.
 - If a model cannot access a repository or image attachment, state the limitation and request the needed file/content; never pretend it inspected inaccessible material.
 - Do not silently weaken requirements to accommodate a model. Report any requirement it cannot satisfy.
@@ -48,12 +47,13 @@ At the start of a new production request, ask which mode is intended:
 5. Create `analysis/image-analysis.md` and `analysis/animation-plan.json` using `ANIMATION_PLAN_SCHEMA.md`.
 6. Create an element inventory distinguishing editable text, vector-recreatable elements, raster assets, static elements, and animation candidates.
 7. Present the analysis and plan; ask about material ambiguities before code generation.
-8. Recreate the composition faithfully with editable text, SVG, shapes, and suitable assets.
+8. Recreate the composition faithfully with editable text, SVG, shapes, and suitable assets, applying the standard aspect-ratio adaptation rule below.
 9. Generate complete video-specific Remotion files in the required folder.
 10. Create a recreation report, including fidelity limitations and unresolved questions.
 11. Summarise changed paths and provide the GitHub/local synchronisation handoff.
 
-Do not generate code until the analysis and animation plan are sufficiently clear and material ambiguities are resolved.
+## Standard aspect-ratio adaptation
+The output canvas is always 1080 × 1520 at 30 fps. If the source image has a different aspect ratio, **recreate and recompose its individual contents for the target canvas**. Do not stretch, crop, letterbox, or scale the complete source image as a shortcut. Preserve the source's information, visual identity, hierarchy, and relationships while adapting element dimensions, spacing, alignment, and text wrapping to the target canvas. This is the default for every project, not an optional per-project choice. If the source already matches the target ratio, preserve its composition on the same fixed canvas.
 
 ## Project boundaries
 - Each video receives a new folder under `videos/image-animation/<video-id>/`.
@@ -67,6 +67,3 @@ Do not generate code until the analysis and animation plan are sufficiently clea
 The AI production task is complete when the analysis, plan, Remotion source files, required assets, and recreation report are ready and committed/updated in the intended GitHub project as authorised.
 
 The AI must not launch Remotion Studio, run a local MP4 render, claim preview or render success, or treat local rendering as a required AI-engine stage. The handoff identifies changed paths, commit/repository location when available, and concise local sync instructions. The user handles local rendering and final visual inspection.
-
-## Model comparison
-When evaluating models, keep the same source image, reference set, instruction versions, requested duration, technical settings, and evaluation criteria. Compare image fidelity, completeness of extracted content, quality and restraint of motion, code correctness, maintainability, and correction rounds. Do not declare a model better based on different inputs or instructions.
