@@ -9,7 +9,14 @@
     "noEmit": true,
     "skipLibCheck": true,
     "esModuleInterop": true,
-    "allowSyntheticDefaultImports": true
+    "allowSyntheticDefaultImports": true,
+    "baseUrl": ".",
+    "paths": {
+      "react": ["node_modules/react"],
+      "react/*": ["node_modules/react/*"],
+      "remotion": ["node_modules/remotion"],
+      "remotion/*": ["node_modules/remotion/*"]
+    }
   },
   "include": ["src/**/*.ts", "src/**/*.tsx", "remotion.config.ts"]
 }
