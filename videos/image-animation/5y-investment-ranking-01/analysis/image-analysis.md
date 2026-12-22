@@ -1,10 +1,10 @@
 # Image analysis — 5-year investment ranking
 
 ## Source
-- File: `Gemini_Generated_Image_a124ef4a11894e65.webp`
+- File: `original-image.png` (local project copy of the uploaded PNG)
 - Dimensions: 756 × 1344 px
 - Aspect ratio: 9:16
-- Format/mode: WebP, RGBA
+- Format/mode: PNG, RGBA
 - Output canvas: 1080 × 1520 px, 30 fps
 - Source and output aspect ratios differ; a full-canvas re-layout is required.
 
@@ -33,7 +33,7 @@ A vertical financial leaderboard. A two-line title block sits above seven white 
 - `Top vs FD Gap: +₹1.30 Lakh · Base: ₹1,00,000`
 
 **Small footer**
-- The small grey disclaimer is not reliably legible at the supplied preview resolution. It appears to be an illustrative-benchmark / past-performance disclaimer; exact wording is unresolved and is not reproduced as verified text.
+- The small grey disclaimer is not reliably legible at the supplied preview resolution. Exact wording is unresolved and is not reproduced as verified text.
 
 ## Visual properties
 - White, wide rounded cards on a transparent/dark-preview source canvas.
@@ -55,7 +55,7 @@ The source is 9:16 (756 × 1344); the target is 27:38 (1080 × 1520). The source
 ## Element inventory
 - `title-main`: headline text; editable text; static.
 - `title-subtitle`: subtitle; editable text; static.
-- `rank-row-01` … `rank-row-07`: seven composite cards; editable SVG/HTML shapes and text; sequential reveal.
+- `rank-row-01` … `rank-row-07`: seven composite cards; editable HTML shapes and text; sequential reveal.
 - `rank-bar-01` … `rank-bar-07`: progress bars; editable shapes; grow animation.
 - `comparison-strip`: bottom comparison strip; editable shape/text; reveal after rows.
 - `footer-disclaimer`: unresolved source wording; not fabricated.
