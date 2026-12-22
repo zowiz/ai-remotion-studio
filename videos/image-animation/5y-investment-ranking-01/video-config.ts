@@ -4,6 +4,6 @@ export const videoConfig = {
   height: 1520,
   fps: 30,
   durationInFrames: 255,
-  sourceImage: 'source/original-image.webp',
+  sourceImage: 'source/original-image.png',
   sceneEntry: 'MainScene',
 } as const;
