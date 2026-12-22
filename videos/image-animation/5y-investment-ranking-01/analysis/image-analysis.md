@@ -33,7 +33,7 @@ A vertical financial leaderboard. A two-line title block sits above seven white 
 - `Top vs FD Gap: +₹1.30 Lakh · Base: ₹1,00,000`
 
 **Small footer**
-- The small grey disclaimer is not reliably legible at the supplied preview resolution. Exact wording is unresolved and is not reproduced as verified text.
+- Disclaimer supplied by the user: `Past performance, future returns की guarantee नहीं होती है`.
 
 ## Visual properties
 - White, wide rounded cards on a transparent/dark-preview source canvas.
@@ -58,9 +58,9 @@ The source is 9:16 (756 × 1344); the target is 27:38 (1080 × 1520). The source
 - `rank-row-01` … `rank-row-07`: seven composite cards; editable HTML shapes and text; sequential reveal.
 - `rank-bar-01` … `rank-bar-07`: progress bars; editable shapes; grow animation.
 - `comparison-strip`: bottom comparison strip; editable shape/text; reveal after rows.
-- `footer-disclaimer`: unresolved source wording; not fabricated.
+- `footer-disclaimer`: `Past performance, future returns की guarantee नहीं होती है`; editable text, supplied by the user.
 
 ## Uncertainties
-1. Exact tiny disclaimer wording cannot be confirmed from the supplied image. It is intentionally omitted from the recreated scene pending a sharper source.
+1. Disclaimer wording was supplied directly by the user and added to the recreated scene.
 2. Category icons are small and stylised. The recreation uses simple familiar glyphs; exact icon artwork may differ.
 3. The chart bar lengths are interpreted as proportional to final value, with ₹2.70 Lakh as the maximum. This preserves the visual ranking relationship.
