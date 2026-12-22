@@ -7,5 +7,6 @@
 - Keep source images and supporting assets inside the video folder.
 - Avoid unnecessary dependencies. Prefer existing studio components.
 - Preserve all source text and data exactly unless the user requests an edit.
-- Validate TypeScript and render a preview before claiming completion.
+- Generate source code that is designed to typecheck and render in the existing local studio, but do not claim local validation, preview, or rendering unless those actions were actually performed in the user's environment and verified by the user.
+- Local TypeScript checks, Remotion Studio preview, and MP4 rendering are execution/handoff steps for the user's Windows environment; they are not part of the AI production engine.
 - Never replace another video's files or reuse its output path without confirmation.
