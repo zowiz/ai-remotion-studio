@@ -9,7 +9,7 @@
 ## Project structure
 - `analysis/image-analysis.md`: source inspection and adaptation decisions.
 - `analysis/animation-plan.json`: structured element and motion plan.
-- `source/original-image.webp`: original uploaded source image (add locally; see source/README.md).
+- `source/original-image.png`: original uploaded PNG source image (add locally; see source/README.md).
 - `scenes/MainScene.tsx`: editable Remotion recreation.
 - `video-config.ts`: composition configuration.
 - `recreation-report.md`: fidelity and implementation notes.
