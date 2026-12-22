@@ -5,7 +5,7 @@
   "description": "Shared Remotion engine for AI Remotion Studio",
   "scripts": {
     "studio": "remotion studio src/index.ts",
-    "render:sample": "remotion render src/index.ts StudioSample output/studio-sample.mp4",
+    "render:sample": "remotion render src/index.ts StudioSample ../output/studio-sample.mp4",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
