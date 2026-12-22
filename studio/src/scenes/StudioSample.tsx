@@ -17,7 +17,7 @@ export const StudioSample: React.FC = () => {
 
   return (
     <AbsoluteFill>
-      <Background />
+      <Background asset="backgrounds/studio-background.webp" />
       <AbsoluteFill
         style={{
           justifyContent: 'center',
