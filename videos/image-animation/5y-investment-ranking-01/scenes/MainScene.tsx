@@ -116,8 +116,11 @@ export const MainScene: React.FC = () => {
           <RankCard key={item.rank} item={item} index={index} frame={frame} />
         ))}
 
-        <div style={{position: 'absolute', left: 58, top: 1388, width: 964, height: 82, boxSizing: 'border-box', border: '2px solid #DDE2E7', borderRadius: 16, backgroundColor: '#F8FAFB', display: 'flex', alignItems: 'center', justifyContent: 'center', opacity: footerOpacity, transform: `translateY(${footerY}px)`, color: '#253142', fontSize: 27, fontWeight: 500, whiteSpace: 'nowrap'}}>
+        <div style={{position: 'absolute', left: 58, top: 1354, width: 964, height: 66, boxSizing: 'border-box', border: '2px solid #DDE2E7', borderRadius: 16, backgroundColor: '#F8FAFB', display: 'flex', alignItems: 'center', justifyContent: 'center', opacity: footerOpacity, transform: `translateY(${footerY}px)`, color: '#253142', fontSize: 25, fontWeight: 500, whiteSpace: 'nowrap'}}>
           Top vs FD Gap: +₹1.30 Lakh · Base: ₹1,00,000
+        </div>
+        <div style={{position: 'absolute', left: 58, top: 1440, width: 964, height: 38, display: 'flex', alignItems: 'center', justifyContent: 'center', opacity: footerOpacity, transform: `translateY(${footerY}px)`, color: '#6B7280', fontSize: 20, fontWeight: 500, textAlign: 'center', whiteSpace: 'nowrap'}}>
+          Past performance, future returns की guarantee नहीं होती है
         </div>
       </AbsoluteFill>
     </AbsoluteFill>
