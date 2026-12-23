@@ -2,6 +2,7 @@ import React from 'react';
 import {Composition} from 'remotion';
 import {StudioSample} from './scenes/StudioSample';
 import {MainScene} from '../../videos/image-animation/5y-investment-ranking-01/scenes/MainScene';
+import {MainScene as SipMilestonesScene} from '../../videos/image-animation/sip-1-crore-milestones-01/scenes/MainScene';
 
 export const Root: React.FC = () => {
   return (
@@ -13,6 +14,14 @@ export const Root: React.FC = () => {
         fps={30}
         width={1080}
         height={1520}
+      />
+      <Composition
+        id="SipOneCroreMilestones"
+        component={SipMilestonesScene}
+        durationInFrames={540}
+        fps={30}
+        width={1080}
+        height={1920}
       />
       <Composition
         id="FiveYearInvestmentRanking"
