@@ -1,5 +1,5 @@
 import React from 'react';
-import {AbsoluteFill, Easing, interpolate, useCurrentFrame} from 'remotion';
+import {AbsoluteFill, Audio, Easing, interpolate, Sequence, staticFile, useCurrentFrame} from 'remotion';
 import {Background} from '../../../../studio/src/shared/Background';
 import {COLORS} from '../../../../studio/src/theme/colors';
 import {FONT_FAMILIES} from '../../../../studio/src/theme/typography';
@@ -104,6 +104,17 @@ export const MainScene: React.FC = () => {
   return (
     <AbsoluteFill style={{backgroundColor: COLORS.paper, fontFamily: FONT_FAMILIES.english}}>
       <Background asset="backgrounds/studio-background.webp" fallbackColor={COLORS.paper} />
+      <Sequence from={18}>
+        <Audio src={staticFile('sfx/soft-whoosh.wav')} volume={0.10} />
+      </Sequence>
+      {ITEMS.map((item, index) => (
+        <Sequence key={item.rank} from={18 + index * 11}>
+          <Audio src={staticFile('sfx/soft-pop.wav')} volume={0.13} />
+        </Sequence>
+      ))}
+      <Sequence from={118}>
+        <Audio src={staticFile('sfx/soft-chime.wav')} volume={0.14} />
+      </Sequence>
       <AbsoluteFill>
         <div style={{position: 'absolute', left: 58, top: 78, width: 964, opacity: titleOpacity, color: COLORS.brandBlack, fontSize: 54, lineHeight: '66px', fontWeight: 700, letterSpacing: -1.2}}>
           5 Saal Mein ₹1 Lakh Ki Value (भारत में)
