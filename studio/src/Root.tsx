@@ -13,7 +13,7 @@ export const Root: React.FC = () => {
         durationInFrames={180}
         fps={30}
         width={1080}
-        height={1520}
+        height={1400}
       />
       <Composition
         id="SipOneCroreMilestones"
@@ -21,7 +21,7 @@ export const Root: React.FC = () => {
         durationInFrames={540}
         fps={30}
         width={1080}
-        height={1920}
+        height={1400}
       />
       <Composition
         id="FiveYearInvestmentRanking"
@@ -29,7 +29,7 @@ export const Root: React.FC = () => {
         durationInFrames={660}
         fps={30}
         width={1080}
-        height={1520}
+        height={1400}
       />
     </>
   );
