@@ -1,5 +1,5 @@
 import React from 'react';
-import {AbsoluteFill, Audio, Easing, interpolate, Sequence, staticFile, useCurrentFrame} from 'remotion';
+import {AbsoluteFill, Audio, Easing, interpolate, interpolateColors, Sequence, staticFile, useCurrentFrame} from 'remotion';
 import {Background} from '../../../../studio/src/shared/Background';
 import {COLORS} from '../../../../studio/src/theme/colors';
 import {FONT_FAMILIES} from '../../../../studio/src/theme/typography';
@@ -44,6 +44,13 @@ const FIRST_CARD_Y = 332;
 const CARD_GAP = 16;
 const BAR_MAX_WIDTH = 820;
 
+const emphasisFor = (frame: number, start: number, end: number) =>
+  interpolate(frame, [start, start + 12, end - 12, end], [0, 1, 1, 0], {
+    extrapolateLeft: 'clamp',
+    extrapolateRight: 'clamp',
+    easing: Easing.inOut(Easing.cubic),
+  });
+
 const RankCard: React.FC<{item: RankItem; index: number; frame: number}> = ({item, index, frame}) => {
   const start = 18 + index * 11;
   const progress = interpolate(frame, [start, start + 24], [0, 1], {
@@ -51,13 +58,16 @@ const RankCard: React.FC<{item: RankItem; index: number; frame: number}> = ({ite
     extrapolateRight: 'clamp',
     easing: Easing.out(Easing.cubic),
   });
-  const entrance = interpolate(frame, [start, start + 24], [0, 1], {
-    extrapolateLeft: 'clamp',
-    extrapolateRight: 'clamp',
-    easing: Easing.out(Easing.cubic),
-  });
+  const entrance = progress;
   const y = interpolate(entrance, [0, 1], [18, 0]);
-  const opacity = entrance;
+  const emphasis = index === 0
+    ? emphasisFor(frame, 255, 360)
+    : index === 6
+      ? emphasisFor(frame, 360, 465)
+      : 0;
+  const cardBackground = interpolateColors(emphasis, [0, 1], ['#FFFFFF', '#EFF8F3']);
+  const cardBorder = interpolateColors(emphasis, [0, 1], ['#DDE2E7', COLORS.brandGreen]);
+  const valueColor = interpolateColors(emphasis, [0, 1], [COLORS.brandBlack, COLORS.deepGreen]);
 
   return (
     <div
@@ -69,10 +79,11 @@ const RankCard: React.FC<{item: RankItem; index: number; frame: number}> = ({ite
         height: CARD_HEIGHT,
         boxSizing: 'border-box',
         borderRadius: 58,
-        border: '2px solid #DDE2E7',
-        backgroundColor: '#FFFFFF',
-        opacity,
-        transform: `translateY(${y}px)`,
+        border: `2px solid ${cardBorder}`,
+        backgroundColor: cardBackground,
+        opacity: entrance,
+        transform: `translateY(${y}px) scale(${1 + emphasis * 0.012})`,
+        transformOrigin: 'center center',
       }}
     >
       <div style={{position: 'absolute', left: 30, top: 28, width: 48, fontFamily: FONT_FAMILIES.english, fontSize: 30, fontWeight: 700, color: '#536171'}}>
@@ -84,7 +95,7 @@ const RankCard: React.FC<{item: RankItem; index: number; frame: number}> = ({ite
       <div style={{position: 'absolute', left: 145, top: 25, width: 425, fontFamily: FONT_FAMILIES.english, fontSize: 27, lineHeight: '36px', color: COLORS.brandBlack, whiteSpace: 'nowrap'}}>
         {item.label}
       </div>
-      <div style={{position: 'absolute', right: 34, top: 25, width: 390, textAlign: 'right', fontFamily: FONT_FAMILIES.english, fontSize: 27, lineHeight: '36px', fontWeight: 700, color: COLORS.brandBlack, whiteSpace: 'nowrap'}}>
+      <div style={{position: 'absolute', right: 34, top: 25, width: 390, textAlign: 'right', fontFamily: FONT_FAMILIES.english, fontSize: 27, lineHeight: '36px', fontWeight: 700, color: valueColor, whiteSpace: 'nowrap', transform: `scale(${1 + emphasis * 0.035})`, transformOrigin: 'right center'}}>
         {item.value} ({item.returnText})
       </div>
       <div style={{position: 'absolute', left: 96, top: 83, width: BAR_MAX_WIDTH, height: 18, borderRadius: 12, backgroundColor: '#E5E7EB', overflow: 'hidden'}}>
@@ -100,6 +111,15 @@ export const MainScene: React.FC = () => {
   const subtitleOpacity = interpolate(frame, [8, 24], [0, 1], {extrapolateRight: 'clamp'});
   const footerOpacity = interpolate(frame, [118, 140], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
   const footerY = interpolate(footerOpacity, [0, 1], [10, 0]);
+  const comparisonEmphasis = emphasisFor(frame, 465, 570);
+  const comparisonBackground = interpolateColors(comparisonEmphasis, [0, 1], ['#F8FAFB', '#EFF8F3']);
+  const comparisonBorder = interpolateColors(comparisonEmphasis, [0, 1], ['#DDE2E7', COLORS.brandGreen]);
+  const comparisonScale = 1 + comparisonEmphasis * 0.012;
+  const accentWidth = interpolate(frame, [465, 525, 570], [0, 520, 0], {
+    extrapolateLeft: 'clamp',
+    extrapolateRight: 'clamp',
+    easing: Easing.inOut(Easing.cubic),
+  });
 
   return (
     <AbsoluteFill style={{backgroundColor: COLORS.paper, fontFamily: FONT_FAMILIES.english}}>
@@ -127,8 +147,9 @@ export const MainScene: React.FC = () => {
           <RankCard key={item.rank} item={item} index={index} frame={frame} />
         ))}
 
-        <div style={{position: 'absolute', left: 58, top: 1354, width: 964, height: 66, boxSizing: 'border-box', border: '2px solid #DDE2E7', borderRadius: 16, backgroundColor: '#F8FAFB', display: 'flex', alignItems: 'center', justifyContent: 'center', opacity: footerOpacity, transform: `translateY(${footerY}px)`, color: '#253142', fontSize: 25, fontWeight: 500, whiteSpace: 'nowrap'}}>
+        <div style={{position: 'absolute', left: 58, top: 1354, width: 964, height: 66, boxSizing: 'border-box', border: `2px solid ${comparisonBorder}`, borderRadius: 16, backgroundColor: comparisonBackground, display: 'flex', alignItems: 'center', justifyContent: 'center', opacity: footerOpacity, transform: `translateY(${footerY}px) scale(${comparisonScale})`, transformOrigin: 'center center', color: '#253142', fontSize: 25, fontWeight: 500, whiteSpace: 'nowrap'}}>
           Top vs FD Gap: +₹1.30 Lakh · Base: ₹1,00,000
+          <div style={{position: 'absolute', left: '50%', bottom: 0, width: accentWidth, height: 4, borderRadius: 4, backgroundColor: COLORS.brandGreen, transform: 'translateX(-50%)'}} />
         </div>
         <div style={{position: 'absolute', left: 58, top: 1440, width: 964, height: 38, display: 'flex', alignItems: 'center', justifyContent: 'center', opacity: footerOpacity, transform: `translateY(${footerY}px)`, color: '#6B7280', fontSize: 20, fontWeight: 500, textAlign: 'center', whiteSpace: 'nowrap'}}>
           Past performance, future returns की guarantee नहीं होती है
