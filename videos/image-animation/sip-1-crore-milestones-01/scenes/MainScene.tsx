@@ -25,9 +25,9 @@ const ITEMS: SipItem[] = [
 
 const CARD_X = 58;
 const CARD_WIDTH = 964;
-const CARD_HEIGHT = 150;
-const FIRST_CARD_Y = 300;
-const CARD_GAP = 18;
+const CARD_HEIGHT = 130;
+const FIRST_CARD_Y = 270;
+const CARD_GAP = 14;
 const BAR_WIDTH = 788;
 
 const SipIcon: React.FC<{kind: SipItem['icon']}> = ({kind}) => {
@@ -58,20 +58,20 @@ const SipCard: React.FC<{item: SipItem; index: number; frame: number}> = ({item,
       opacity: progress, transform: `translateY(${y}px)`,
       boxShadow: '0 3px 12px rgba(25, 35, 45, 0.07)',
     }}>
-      <div style={{position: 'absolute', left: 32, top: 35, width: 58, height: 58, borderRadius: 14, backgroundColor: '#E9EEF3', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#172B3A', fontSize: 30, fontWeight: 700}}>
+      <div style={{position: 'absolute', left: 28, top: 27, width: 54, height: 54, borderRadius: 14, backgroundColor: '#E9EEF3', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#172B3A', fontSize: 30, fontWeight: 700}}>
         {item.rank}
       </div>
-      <div style={{position: 'absolute', left: 112, top: 35, width: 60, height: 60, display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
+      <div style={{position: 'absolute', left: 100, top: 27, width: 60, height: 60, display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
         <SipIcon kind={item.icon}/>
       </div>
-      <div style={{position: 'absolute', left: 200, top: 42, width: 455, fontFamily: FONT_FAMILIES.english, fontSize: 30, lineHeight: '40px', fontWeight: 700, color: COLORS.brandBlack, whiteSpace: 'nowrap'}}>
+      <div style={{position: 'absolute', left: 180, top: 34, width: 440, fontFamily: FONT_FAMILIES.english, fontSize: 30, lineHeight: '40px', fontWeight: 700, color: COLORS.brandBlack, whiteSpace: 'nowrap'}}>
         {item.amount}
       </div>
-      <div style={{position: 'absolute', right: 30, top: 28, width: 300, textAlign: 'right', fontFamily: FONT_FAMILIES.english, color: '#172B3A'}}>
+      <div style={{position: 'absolute', right: 26, top: 20, width: 300, textAlign: 'right', fontFamily: FONT_FAMILIES.english, color: '#172B3A'}}>
         <div style={{fontSize: 30, lineHeight: '38px', fontWeight: 700}}>{item.years}</div>
         <div style={{fontSize: 21, lineHeight: '29px', color: '#4B5563'}}>Inv: {item.invested} · {item.multiple}</div>
       </div>
-      <div style={{position: 'absolute', left: 130, top: 108, width: BAR_WIDTH, height: 20, borderRadius: 14, backgroundColor: '#E5E9ED', overflow: 'hidden'}}>
+      <div style={{position: 'absolute', left: 115, top: 94, width: BAR_WIDTH, height: 18, borderRadius: 14, backgroundColor: '#E5E9ED', overflow: 'hidden'}}>
         <div style={{width: BAR_WIDTH * item.bar * progress, height: '100%', borderRadius: 14, backgroundColor: item.color}}/>
       </div>
     </div>
@@ -108,17 +108,17 @@ export const MainScene: React.FC = () => {
         <Audio src={staticFile('sfx/soft-pop.wav')} volume={0.16}/>
       </Sequence>
       <AbsoluteFill>
-        <div style={{position: 'absolute', left: 58, top: 92, width: 964, opacity: titleOpacity, color: COLORS.brandBlack, fontSize: 58, lineHeight: '70px', fontWeight: 700, letterSpacing: -1.1}}>
-          SIP से ₹1 Crore तक पहुँचने में कितना समय?
+        <div style={{position: 'absolute', left: 58, top: 64, width: 964, opacity: titleOpacity, color: COLORS.brandBlack, fontSize: 52, lineHeight: '62px', fontWeight: 700, letterSpacing: -1.1}}>
+          SIP से ₹1 Crore तक पहुँचने में कितना समय लगेगा?
         </div>
-        <div style={{position: 'absolute', left: 60, top: 278, width: 960, opacity: subtitleOpacity, color: COLORS.muted, fontSize: 28, lineHeight: '40px', fontWeight: 500}}>
+        <div style={{position: 'absolute', left: 60, top: 190, width: 960, opacity: subtitleOpacity, color: COLORS.muted, fontSize: 28, lineHeight: '40px', fontWeight: 500}}>
           Monthly SIP Milestones @ 12% p.a. · Illustrative
         </div>
         {ITEMS.map((item, index) => <SipCard key={item.rank} item={item} index={index} frame={frame}/>)}
-        <div style={{position: 'absolute', left: 58, top: 1150, width: 964, height: 78, boxSizing: 'border-box', border: `2px solid ${comparisonBorder}`, borderRadius: 18, backgroundColor: comparisonBackground, display: 'flex', alignItems: 'center', justifyContent: 'center', opacity: footerOpacity, transform: `translateY(${footerY}px)`, color: comparisonTextColor, fontSize: 29, fontWeight: comparisonIsRed ? 700 : 500, whiteSpace: 'nowrap'}}>
+        <div style={{position: 'absolute', left: 58, top: 1000, width: 964, height: 78, boxSizing: 'border-box', border: `2px solid ${comparisonBorder}`, borderRadius: 18, backgroundColor: comparisonBackground, display: 'flex', alignItems: 'center', justifyContent: 'center', opacity: footerOpacity, transform: `translateY(${footerY}px)`, color: comparisonTextColor, fontSize: 29, fontWeight: comparisonIsRed ? 700 : 500, whiteSpace: 'nowrap'}}>
           Fastest vs ₹5k SIP: 16.3 Yrs Faster · Target: ₹1,00,00,000
         </div>
-        <div style={{position: 'absolute', left: 58, top: 1240, width: 964, height: 44, display: 'flex', alignItems: 'center', justifyContent: 'center', opacity: footerOpacity, transform: `translateY(${footerY}px)`, color: '#6B7280', fontSize: 20, fontWeight: 500, textAlign: 'center', whiteSpace: 'nowrap'}}>
+        <div style={{position: 'absolute', left: 58, top: 1090, width: 964, height: 44, display: 'flex', alignItems: 'center', justifyContent: 'center', opacity: footerOpacity, transform: `translateY(${footerY}px)`, color: '#6B7280', fontSize: 20, fontWeight: 500, textAlign: 'center', whiteSpace: 'nowrap'}}>
           Illustrative benchmark @ 12% CAGR · Past performance ≠ Future returns
         </div>
       </AbsoluteFill>
