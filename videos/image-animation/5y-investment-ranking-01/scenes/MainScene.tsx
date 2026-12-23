@@ -109,7 +109,7 @@ export const MainScene: React.FC = () => {
       </Sequence>
       {ITEMS.map((item, index) => (
         <Sequence key={item.rank} from={18 + index * 11}>
-          <Audio src={staticFile('sfx/soft-pop.wav')} volume={0.13} />
+          <Audio src={staticFile('sfx/notification.mp3')} volume={0.13} />
         </Sequence>
       ))}
       <Sequence from={118}>
