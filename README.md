@@ -10,7 +10,7 @@ A local-first, AI-assisted Remotion production studio. AI prepares video-specifi
 
 ## Production rules
 
-- Output: 1080 × 1520, 30 fps, MP4.
+- **Global output canvas: 1080 × 1400 pixels**, 30 fps, MP4. This is the default for every new project and composition unless the user explicitly requests different dimensions.
 - Phase 1 duration: usually 5–7 seconds; choose 3–9 seconds based on complexity and reading time.
 - Background: a fixed brand background, baked into the rendered video.
 - Visual language: flat 2D only. No shadows, 3D, bevels, gradients, or artificial lighting.
