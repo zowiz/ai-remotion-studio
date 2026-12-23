@@ -54,7 +54,7 @@ const SipCard: React.FC<{item: SipItem; index: number; frame: number}> = ({item,
     <div style={{
       position: 'absolute', left: CARD_X, top: FIRST_CARD_Y + index * (CARD_HEIGHT + CARD_GAP),
       width: CARD_WIDTH, height: CARD_HEIGHT, boxSizing: 'border-box',
-      border: '2px solid #DDE2E7', borderRadius: 30, backgroundColor: '#FFFFFF',
+      border: `2px solid ${frame >= 180 + index * 30 ? item.color : '#DDE2E7'}`, borderRadius: 30, backgroundColor: '#FFFFFF',
       opacity: progress, transform: `translateY(${y}px)`,
       boxShadow: '0 3px 12px rgba(25, 35, 45, 0.07)',
     }}>
@@ -82,22 +82,30 @@ export const MainScene: React.FC = () => {
   const frame = useCurrentFrame();
   const titleOpacity = interpolate(frame, [0, 18], [0, 1], {extrapolateRight: 'clamp'});
   const subtitleOpacity = interpolate(frame, [8, 25], [0, 1], {extrapolateRight: 'clamp'});
-  const footerOpacity = interpolate(frame, [205, 228], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+  const footerOpacity = interpolate(frame, [96, 118], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
   const footerY = interpolate(footerOpacity, [0, 1], [12, 0]);
+  const comparisonIsRed = frame >= 330;
+  const comparisonBackground = comparisonIsRed ? '#D92D32' : '#F8FAFB';
+  const comparisonBorder = comparisonIsRed ? '#D92D32' : '#DDE2E7';
+  const comparisonTextColor = comparisonIsRed ? '#FFFFFF' : '#253142';
   return (
     <AbsoluteFill style={{backgroundColor: COLORS.paper, fontFamily: FONT_FAMILIES.english}}>
       <Background asset="backgrounds/studio-background.webp" fallbackColor={COLORS.paper}/>
       <Sequence from={18}><Audio src={staticFile('sfx/soft-whoosh.wav')} volume={0.10}/></Sequence>
       {ITEMS.map((item, index) => (
         <Sequence key={item.rank} from={18 + index * 13}>
-          <Audio src={staticFile('sfx/soft-chime.wav')} volume={0.12}/>
+          <Audio src={staticFile('sfx/soft-pop.wav')} volume={0.12}/>
         </Sequence>
       ))}
-      <Sequence from={205}><Audio src={staticFile('sfx/soft-chime.wav')} volume={0.18}/></Sequence>
-      <Sequence from={240}>
-        <Audio src={staticFile('sfx/soft-whoosh.wav')} volume={0.14}/>
-        <Audio src={staticFile('sfx/soft-chime.wav')} volume={0.22}/>
-        <Audio src={staticFile('sfx/soft-pop.wav')} volume={0.12}/>
+      {ITEMS.map((item, index) => (
+        <Sequence key={`border-chime-${item.rank}`} from={180 + index * 30}>
+          <Audio src={staticFile('sfx/soft-chime.wav')} volume={0.20}/>
+        </Sequence>
+      ))}
+      <Sequence from={330}>
+        <Audio src={staticFile('sfx/soft-whoosh.wav')} volume={0.18}/>
+        <Audio src={staticFile('sfx/soft-chime.wav')} volume={0.28}/>
+        <Audio src={staticFile('sfx/soft-pop.wav')} volume={0.16}/>
       </Sequence>
       <AbsoluteFill>
         <div style={{position: 'absolute', left: 58, top: 92, width: 964, opacity: titleOpacity, color: COLORS.brandBlack, fontSize: 58, lineHeight: '70px', fontWeight: 700, letterSpacing: -1.1}}>
@@ -107,7 +115,7 @@ export const MainScene: React.FC = () => {
           Monthly SIP Milestones @ 12% p.a. · Illustrative
         </div>
         {ITEMS.map((item, index) => <SipCard key={item.rank} item={item} index={index} frame={frame}/>)}
-        <div style={{position: 'absolute', left: 58, top: 1662, width: 964, height: 92, boxSizing: 'border-box', border: '2px solid #DDE2E7', borderRadius: 18, backgroundColor: '#F8FAFB', display: 'flex', alignItems: 'center', justifyContent: 'center', opacity: footerOpacity, transform: `translateY(${footerY}px)`, color: '#253142', fontSize: 29, fontWeight: 500, whiteSpace: 'nowrap'}}>
+        <div style={{position: 'absolute', left: 58, top: 1662, width: 964, height: 92, boxSizing: 'border-box', border: `2px solid ${comparisonBorder}`, borderRadius: 18, backgroundColor: comparisonBackground, display: 'flex', alignItems: 'center', justifyContent: 'center', opacity: footerOpacity, transform: `translateY(${footerY}px)`, color: comparisonTextColor, fontSize: 29, fontWeight: comparisonIsRed ? 700 : 500, whiteSpace: 'nowrap'}}>
           Fastest vs ₹5k SIP: 16.3 Yrs Faster · Target: ₹1,00,00,000
         </div>
         <div style={{position: 'absolute', left: 58, top: 1778, width: 964, height: 46, display: 'flex', alignItems: 'center', justifyContent: 'center', opacity: footerOpacity, transform: `translateY(${footerY}px)`, color: '#6B7280', fontSize: 20, fontWeight: 500, textAlign: 'center', whiteSpace: 'nowrap'}}>
