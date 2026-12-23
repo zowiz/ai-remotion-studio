@@ -1,5 +1,7 @@
 # Code generation rules
 
+- Default every Remotion composition and project config to **1080 × 1400 pixels at 30 fps**. Treat this as a global studio rule; only use another canvas when the user explicitly asks for it. Keep `studio/src/Root.tsx` composition dimensions and each project's `video-config.ts` in sync.
+
 - Generate video-specific code only inside the relevant `videos/<mode>/<video-id>/` folder.
 - Do not modify shared engine, theme, brand assets, or instructions during normal video creation.
 - Use Remotion frame-based timing; avoid CSS or browser animations that are not deterministic in a render.
