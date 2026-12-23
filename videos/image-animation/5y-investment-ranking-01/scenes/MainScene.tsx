@@ -40,7 +40,7 @@ const CategoryIcon: React.FC<{kind: RankItem['icon']; color: string}> = ({kind, 
 const CARD_X = 40;
 const CARD_WIDTH = 1000;
 const CARD_HEIGHT = 128;
-const FIRST_CARD_Y = 332;
+const FIRST_CARD_Y = 270;
 const CARD_GAP = 16;
 const BAR_MAX_WIDTH = 820;
 
@@ -143,10 +143,10 @@ export const MainScene: React.FC = () => {
           <RankCard key={item.rank} item={item} index={index} frame={frame} />
         ))}
 
-        <div style={{position: 'absolute', left: 58, top: 1354, width: 964, height: 66, boxSizing: 'border-box', border: `2px solid ${comparisonBorder}`, borderRadius: 16, backgroundColor: comparisonBackground, display: 'flex', alignItems: 'center', justifyContent: 'center', opacity: footerOpacity, transform: `translateY(${footerY}px)`, color: comparisonTextColor, fontSize: 25, fontWeight: comparisonIsRed ? 700 : 500, whiteSpace: 'nowrap'}}>
+        <div style={{position: 'absolute', left: 58, top: 1270, width: 964, height: 60, boxSizing: 'border-box', border: `2px solid ${comparisonBorder}`, borderRadius: 16, backgroundColor: comparisonBackground, display: 'flex', alignItems: 'center', justifyContent: 'center', opacity: footerOpacity, transform: `translateY(${footerY}px)`, color: comparisonTextColor, fontSize: 25, fontWeight: comparisonIsRed ? 700 : 500, whiteSpace: 'nowrap'}}>
           Top vs FD Gap: +₹1.30 Lakh · Base: ₹1,00,000
         </div>
-        <div style={{position: 'absolute', left: 58, top: 1440, width: 964, height: 38, display: 'flex', alignItems: 'center', justifyContent: 'center', opacity: footerOpacity, transform: `translateY(${footerY}px)`, color: '#6B7280', fontSize: 20, fontWeight: 500, textAlign: 'center', whiteSpace: 'nowrap'}}>
+        <div style={{position: 'absolute', left: 58, top: 1340, width: 964, height: 38, display: 'flex', alignItems: 'center', justifyContent: 'center', opacity: footerOpacity, transform: `translateY(${footerY}px)`, color: '#6B7280', fontSize: 20, fontWeight: 500, textAlign: 'center', whiteSpace: 'nowrap'}}>
           Past performance, future returns की guarantee नहीं होती है
         </div>
       </AbsoluteFill>
