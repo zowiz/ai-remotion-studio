@@ -17,7 +17,7 @@ export const Root: React.FC = () => {
       <Composition
         id="FiveYearInvestmentRanking"
         component={MainScene}
-        durationInFrames={255}
+        durationInFrames={660}
         fps={30}
         width={1080}
         height={1520}
