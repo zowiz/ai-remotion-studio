@@ -22,8 +22,8 @@ At the start of a production request, ask which mode the user wants:
 10. Deliver the complete source project and GitHub handoff. Local previewing and MP4 rendering are performed by the user's Windows environment, not by the AI production engine.
 
 ## Non-negotiable constraints
-- Canvas is exactly **1080 × 1520 pixels at 30 fps**.
-- **Standard aspect-ratio adaptation:** when a source image does not match 1080 × 1520, recreate and recompose its individual contents for the full target canvas. Do not stretch, crop, letterbox, or scale the complete source image as a shortcut. Preserve information, visual identity, hierarchy, and relationships while adapting element sizes, spacing, alignment, and text wrapping. Apply this to every project.
+- Canvas is exactly **1080 × 1400 pixels at 30 fps** for every project, unless the user explicitly overrides this global default.
+- **Standard aspect-ratio adaptation:** when a source image does not match 1080 × 1400, recreate and recompose its individual contents for the full target canvas. Do not stretch, crop, letterbox, or scale the complete source image as a shortcut. Preserve information, visual identity, hierarchy, and relationships while adapting element sizes, spacing, alignment, and text wrapping. Apply this to every project.
 - When the source already matches the target ratio, preserve its composition on the same fixed canvas.
 - Usually 5–7 seconds; choose 3–9 seconds based on complexity, reading time, and animation sequence.
 - Flat 2D only: no shadows, 3D, bevels, gradients, or artificial lighting.
