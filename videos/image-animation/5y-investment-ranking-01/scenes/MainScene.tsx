@@ -116,6 +116,18 @@ export const MainScene: React.FC = () => {
           <Audio src={staticFile('sfx/notification.mp3')} volume={0.13} />
         </Sequence>
       ))}
+      {/* One crisp chime exactly when each card border changes color (6s through 12s). */}
+      {ITEMS.map((item, index) => (
+        <Sequence key={`border-chime-${item.rank}`} from={180 + index * 30}>
+          <Audio src={staticFile('sfx/soft-chime.wav')} volume={0.20} />
+        </Sequence>
+      ))}
+      {/* Layer existing studio sounds for a short celebratory ta-da on the red comparison reveal at 13s. */}
+      <Sequence from={390}>
+        <Audio src={staticFile('sfx/soft-whoosh.wav')} volume={0.18} />
+        <Audio src={staticFile('sfx/soft-chime.wav')} volume={0.28} />
+        <Audio src={staticFile('sfx/soft-pop.wav')} volume={0.16} />
+      </Sequence>
       <Sequence from={118}>
         <Audio src={staticFile('sfx/soft-chime.wav')} volume={0.14} />
       </Sequence>
