@@ -3,6 +3,7 @@ import {Composition} from 'remotion';
 import {StudioSample} from './scenes/StudioSample';
 import {MainScene} from '../../videos/image-animation/5y-investment-ranking-01/scenes/MainScene';
 import {MainScene as SipMilestonesScene} from '../../videos/image-animation/sip-1-crore-milestones-01/scenes/MainScene';
+import {MainScene as InvestmentPerformanceScene} from '../../videos/image-animation/2026-investment-performance-01/scenes/MainScene';
 
 export const Root: React.FC = () => {
   return (
