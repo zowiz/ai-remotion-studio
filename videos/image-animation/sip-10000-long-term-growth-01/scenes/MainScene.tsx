@@ -47,7 +47,7 @@ export const MainScene:React.FC=()=>{
   <Sequence from={18}><Audio src={staticFile('sfx/soft-whoosh.wav')} volume={.10}/></Sequence>
   {ITEMS.map((item,i)=><Sequence key={item.rank} from={18+i*15}><Audio src={staticFile('sfx/soft-pop.wav')} volume={.12}/></Sequence>)}
   {ITEMS.map((item,i)=><Sequence key={`border-chime-${item.rank}`} from={180+i*30}><Audio src={staticFile('sfx/soft-chime.wav')} volume={.20}/></Sequence>)}
-  <Sequence from={300}><Audio src={staticFile('sfx/soft-whoosh.wav')} volume={.18}/><Audio src={staticFile('sfx/soft-chime.wav')} volume={.28}/><Audio src={staticFile('sfx/soft-pop.wav')} volume={.16}/></Sequence>
+  <Sequence from={300}><Audio src={staticFile('sfx/market-opening-bell.wav')} volume={.42}/></Sequence>
   <AbsoluteFill>
    <div style={{position:'absolute',left:58,top:58,width:964,height:112,opacity:titleOpacity,color:COLORS.brandBlack,fontFamily:FONT_FAMILIES.hindi,fontSize:49,lineHeight:'58px',fontWeight:700,letterSpacing:-.8}}>₹10,000 SIP: Time के साथ कितना बढ़ता है?</div>
    <div style={{position:'absolute',left:60,top:176,width:960,height:54,opacity:subtitleOpacity,color:COLORS.muted,fontFamily:FONT_FAMILIES.hindi,fontSize:25,lineHeight:'34px',fontWeight:500}}>Monthly SIP Horizon @ 12% p.a. · Illustrative</div>
