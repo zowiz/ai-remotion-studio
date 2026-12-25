@@ -4,6 +4,7 @@ import {StudioSample} from './scenes/StudioSample';
 import {MainScene} from '../../videos/image-animation/5y-investment-ranking-01/scenes/MainScene';
 import {MainScene as SipMilestonesScene} from '../../videos/image-animation/sip-1-crore-milestones-01/scenes/MainScene';
 import {MainScene as InvestmentPerformanceScene} from '../../videos/image-animation/2026-investment-performance-01/scenes/MainScene';
+import {MainScene as SipLongTermGrowthScene} from '../../videos/image-animation/sip-5000-long-term-growth-01/scenes/MainScene';
 
 export const Root: React.FC = () => {
   return (
@@ -12,6 +13,14 @@ export const Root: React.FC = () => {
         id="StudioSample"
         component={StudioSample}
         durationInFrames={180}
+        fps={30}
+        width={1080}
+        height={1400}
+      />
+      <Composition
+        id="Sip5000LongTermGrowth"
+        component={SipLongTermGrowthScene}
+        durationInFrames={540}
         fps={30}
         width={1080}
         height={1400}
