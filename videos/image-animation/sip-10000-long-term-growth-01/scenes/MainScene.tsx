@@ -46,7 +46,7 @@ export const MainScene:React.FC=()=>{
  return <AbsoluteFill style={{backgroundColor:COLORS.paper,fontFamily:FONT_FAMILIES.english}}>
   <Background asset="backgrounds/studio-background.webp" fallbackColor={COLORS.paper}/>
   <Sequence from={18}><Audio src={staticFile('sfx/soft-whoosh.wav')} volume={.10}/></Sequence>
-  {ITEMS.map((item,i)=><Sequence key={item.rank} from={18+i*15}><Audio src={staticFile('sfx/soft-pop.wav')} volume={.12}/></Sequence>)}
+  {ITEMS.map((item,i)=><Sequence key={item.rank} from={18+i*15}><Audio src={staticFile('sfx/soft-pop.mp3')} volume={.12}/></Sequence>)}
   {ITEMS.map((item,i)=><Sequence key={`border-chime-${item.rank}`} from={180+i*30}><Audio src={staticFile('sfx/soft-chime.wav')} volume={.20}/></Sequence>)}
   <Sequence from={300}><Audio src={OPENING_BELL} volume={.42}/></Sequence>
   <AbsoluteFill>
