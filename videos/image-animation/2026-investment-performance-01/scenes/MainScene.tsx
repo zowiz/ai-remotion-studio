@@ -54,7 +54,7 @@ export const MainScene:React.FC=()=>{
    {ITEMS.map((item,i)=><AssetCard key={item.rank} item={item} index={i} frame={frame}/>)}
    <div style={{position:'absolute',left:58,top:1000,width:964,height:156,boxSizing:'border-box',border:`2px solid ${red?COLORS.dataRed:'#DDE2E7'}`,borderRadius:22,background:red?COLORS.dataRed:COLORS.card,display:'flex',flexDirection:'column',alignItems:'center',justifyContent:'center',gap:10,padding:'14px 28px',opacity:insightOpacity,transform:`translateY(${insightY}px)`,color:red?'#FFFFFF':COLORS.brandBlack,textAlign:'center'}}>
     <div style={{fontFamily:FONT_FAMILIES.hindi,fontSize:34,lineHeight:'42px',fontWeight:700}}>असली बात</div>
-    <div style={{fontFamily:FONT_FAMILIES.hindi,fontSize:26,lineHeight:'36px',fontWeight:red?700:500}}>2026 में सिर्फ FD ने पैसा बढ़ाया। Nifty 50, gold, silver और Bitcoin, चारों में ₹1 लाख घटा।</div>
+    <div style={{fontFamily:FONT_FAMILIES.hindi,fontSize:26,lineHeight:'36px',fontWeight:red?700:500}}>2026 में सिर्फ FD ने पैसा बढ़ाया। Nifty 50, gold, silver और Bitcoin, चारों में घटा।</div>
    </div>
    <div style={{position:'absolute',left:58,top:1180,width:964,height:58,display:'flex',alignItems:'center',justifyContent:'center',opacity:insightOpacity,transform:`translateY(${insightY}px)`,color:COLORS.muted,fontFamily:FONT_FAMILIES.hindi,fontSize:20,fontWeight:500,textAlign:'center'}}>ये investment advice नहीं है। Nifty 50 पूरा share market नहीं है।</div>
   </AbsoluteFill>
