@@ -17,7 +17,7 @@ const CompanyCard:React.FC<{item:Item;index:number;frame:number}>=({item,index,f
  const start=18+index*12;
  const p=interpolate(frame,[start,start+28],[0,1],{extrapolateLeft:'clamp',extrapolateRight:'clamp',easing:Easing.out(Easing.cubic)});
  const y=interpolate(p,[0,1],[18,0]);
- const highlighted=frame>=180+index*30;
+ const highlighted=frame>=150+index*30;
  return <div style={{position:'absolute',left:CARD_X,top:CARD_Y+index*(CARD_H+CARD_GAP),width:CARD_W,height:CARD_H,boxSizing:'border-box',border:`2px solid ${highlighted?item.color:'#DDE2E7'}`,borderRadius:26,background:'#FFFFFF',opacity:p,transform:`translateY(${y}px)`,boxShadow:'0 3px 12px rgba(25,35,45,.07)'}}>
   <div style={{position:'absolute',left:22,top:23,width:60,height:60,borderRadius:15,background:'#E9EEF3',display:'flex',alignItems:'center',justifyContent:'center',color:'#425466',fontSize:24,fontWeight:700}}>{item.rank}</div>
   <div style={{position:'absolute',left:98,top:20,width:54,height:58,display:'flex',alignItems:'center',justifyContent:'center',fontSize:36}}>{item.icon}</div>
@@ -35,21 +35,25 @@ export const MainScene:React.FC=()=>{
  const frame=useCurrentFrame();
  const titleOpacity=interpolate(frame,[0,18],[0,1],{extrapolateRight:'clamp'});
  const subtitleOpacity=interpolate(frame,[8,25],[0,1],{extrapolateRight:'clamp'});
- const footerOpacity=interpolate(frame,[330,348],[0,1],{extrapolateLeft:'clamp',extrapolateRight:'clamp'});
- const footerY=interpolate(footerOpacity,[0,1],[12,0]);
- const footerHighlight=frame>=390;
+ const comparisonOpacity=interpolate(frame,[96,108],[0,1],{extrapolateLeft:'clamp',extrapolateRight:'clamp'});
+ const disclaimerOpacity=interpolate(frame,[108,120],[0,1],{extrapolateLeft:'clamp',extrapolateRight:'clamp'});
+ const comparisonY=interpolate(comparisonOpacity,[0,1],[12,0]);
+ const disclaimerY=interpolate(disclaimerOpacity,[0,1],[12,0]);
+ const footerHighlight=frame>=330;
  return <AbsoluteFill style={{backgroundColor:COLORS.paper,fontFamily:FONT_FAMILIES.english}}>
   <Background asset="backgrounds/studio-background.webp" fallbackColor={COLORS.paper}/>
   <Sequence from={18}><Audio src={staticFile('sfx/soft-whoosh.wav')} volume={.10}/></Sequence>
   {ITEMS.map((item,i)=><Sequence key={item.rank} from={18+i*12}><Audio src={staticFile('sfx/soft-pop.mp3')} volume={.12}/></Sequence>)}
-  {ITEMS.map((item,i)=><Sequence key={`border-chime-${item.rank}`} from={180+i*30}><Audio src={staticFile('sfx/soft-chime.wav')} volume={.20}/></Sequence>)}
-  <Sequence from={390}><Audio src={staticFile('sfx/market-opening-bell.mp3')} volume={.42}/></Sequence>
+  <Sequence from={96}><Audio src={staticFile('sfx/soft-pop.mp3')} volume={.12}/></Sequence>
+  <Sequence from={108}><Audio src={staticFile('sfx/soft-pop.mp3')} volume={.12}/></Sequence>
+  {ITEMS.map((item,i)=><Sequence key={`border-chime-${item.rank}`} from={150+i*30}><Audio src={staticFile('sfx/soft-chime.wav')} volume={.20}/></Sequence>)}
+  <Sequence from={330}><Audio src={staticFile('sfx/market-opening-bell.mp3')} volume={.42}/></Sequence>
   <AbsoluteFill>
    <div style={{position:'absolute',left:58,top:48,width:964,height:112,opacity:titleOpacity,color:COLORS.brandBlack,fontFamily:FONT_FAMILIES.hindi,fontSize:48,lineHeight:'58px',fontWeight:700,letterSpacing:-.8}}>2026 में Top 5 Nifty stocks में ₹1 लाख का क्या हुआ?</div>
    <div style={{position:'absolute',left:60,top:165,width:960,height:64,opacity:subtitleOpacity,color:COLORS.muted,fontFamily:FONT_FAMILIES.hindi,fontSize:23,lineHeight:'32px',fontWeight:500}}>NSE Price Return · Current Nifty 50 Stocks · 24 Dec 2026 · Dividend शामिल नहीं</div>
    {ITEMS.map((item,i)=><CompanyCard key={item.rank} item={item} index={i} frame={frame}/>)} 
-   <div style={{position:'absolute',left:58,top:980,width:964,height:105,boxSizing:'border-box',border:`2px solid ${footerHighlight?'#DC2626':'#DDE2E7'}`,borderRadius:20,background:footerHighlight?'#DC2626':'#EEF2F6',display:'flex',alignItems:'center',justifyContent:'center',padding:'16px 28px',opacity:footerOpacity,transform:`translateY(${footerY}px)`,color:footerHighlight?'#FFFFFF':COLORS.brandBlack,fontFamily:FONT_FAMILIES.hindi,fontSize:27,lineHeight:'39px',fontWeight:footerHighlight?700:600,textAlign:'center',whiteSpace:'normal'}}>Nifty 50 2026 में 3.25% गिरा, लेकिन कुछ stocks ने शानदार returns दिए।</div>
-   <div style={{position:'absolute',left:58,top:1105,width:964,height:76,display:'flex',alignItems:'center',justifyContent:'center',opacity:footerOpacity,transform:`translateY(${footerY}px)`,color:COLORS.muted,fontFamily:FONT_FAMILIES.hindi,fontSize:20,lineHeight:'31px',fontWeight:500,textAlign:'center',whiteSpace:'normal'}}>BSE Ltd सितंबर 2026 में Nifty 50 में शामिल हुआ।<br/>सिर्फ़ पिछले returns देखकर stock मत चुनिए। यह investment advice नहीं है।</div>
+   <div style={{position:'absolute',left:58,top:980,width:964,height:105,boxSizing:'border-box',border:`2px solid ${footerHighlight?'#DC2626':'#DDE2E7'}`,borderRadius:20,background:footerHighlight?'#DC2626':'#EEF2F6',display:'flex',alignItems:'center',justifyContent:'center',padding:'16px 28px',opacity:comparisonOpacity,transform:`translateY(${comparisonY}px)`,color:footerHighlight?'#FFFFFF':COLORS.brandBlack,fontFamily:FONT_FAMILIES.hindi,fontSize:27,lineHeight:'39px',fontWeight:footerHighlight?700:600,textAlign:'center',whiteSpace:'normal'}}>Nifty 50 2026 में 3.25% गिरा, लेकिन कुछ stocks ने शानदार returns दिए।</div>
+   <div style={{position:'absolute',left:58,top:1105,width:964,height:76,display:'flex',alignItems:'center',justifyContent:'center',opacity:disclaimerOpacity,transform:`translateY(${disclaimerY}px)`,color:COLORS.muted,fontFamily:FONT_FAMILIES.hindi,fontSize:20,lineHeight:'31px',fontWeight:500,textAlign:'center',whiteSpace:'normal'}}>BSE Ltd सितंबर 2026 में Nifty 50 में शामिल हुआ।<br/>सिर्फ़ पिछले returns देखकर stock मत चुनिए। यह investment advice नहीं है।</div>
   </AbsoluteFill>
  </AbsoluteFill>;
 };
