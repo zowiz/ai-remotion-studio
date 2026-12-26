@@ -8,6 +8,7 @@ import {MainScene as SipLongTermGrowthScene} from '../../videos/image-animation/
 import {MainScene as Sip2000LongTermGrowthScene} from '../../videos/image-animation/sip-2000-long-term-growth-01/scenes/MainScene';
 import {MainScene as Sip10000LongTermGrowthScene} from '../../videos/image-animation/sip-10000-long-term-growth-01/scenes/MainScene';
 import {MainScene as ItCompaniesRevenueScene} from '../../videos/image-animation/it-companies-revenue-ranking-01/scenes/MainScene';
+import {MainScene as NiftyTopFiveWinnersScene} from '../../videos/image-animation/2026-nifty-top-5-winners-01/scenes/MainScene';
 
 export const Root: React.FC = () => {
   return (
@@ -55,6 +56,14 @@ export const Root: React.FC = () => {
       <Composition
         id="SipOneCroreMilestones"
         component={SipMilestonesScene}
+        durationInFrames={540}
+        fps={30}
+        width={1080}
+        height={1400}
+      />
+      <Composition
+        id="NiftyTopFiveWinners2026"
+        component={NiftyTopFiveWinnersScene}
         durationInFrames={540}
         fps={30}
         width={1080}
