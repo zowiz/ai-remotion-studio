@@ -13,11 +13,11 @@ type FundRow = {
 };
 
 const FUNDS: FundRow[] = [
-  {rank: '05', name: "HDFC Children's Gift Fund", cagr: '14.1%', corpusLakhs: 2.51, barRatio: 0.78},
-  {rank: '04', name: 'Mirae Asset Large & Midcap', cagr: '15.2%', corpusLakhs: 2.66, barRatio: 0.83},
-  {rank: '03', name: 'Nippon India Growth Fund', cagr: '16.5%', corpusLakhs: 2.85, barRatio: 0.89},
-  {rank: '02', name: 'Parag Parikh Flexi Cap Fund', cagr: '17.8%', corpusLakhs: 3.06, barRatio: 0.95},
-  {rank: '01', name: 'Motilal Oswal Midcap Fund', cagr: '18.6%', corpusLakhs: 3.19, barRatio: 1},
+  {rank: '05', name: "HDFC Children's Gift Fund", cagr: '14.1%', corpusLakhs: 8.91, barRatio: 0.61},
+  {rank: '04', name: 'Mirae Asset Large & Midcap', cagr: '15.2%', corpusLakhs: 10.04, barRatio: 0.69},
+  {rank: '03', name: 'Nippon India Growth Fund', cagr: '16.5%', corpusLakhs: 11.57, barRatio: 0.79},
+  {rank: '02', name: 'Parag Parikh Flexi Cap Fund', cagr: '17.8%', corpusLakhs: 13.34, barRatio: 0.92},
+  {rank: '01', name: 'Motilal Oswal Midcap Fund', cagr: '18.6%', corpusLakhs: 14.56, barRatio: 1},
 ];
 
 const STARTS = [24, 54, 84, 114, 144];
@@ -67,7 +67,7 @@ export const MainScene: React.FC = () => {
         सिर्फ ₹1,000/माह SIP से 18 साल में बच्चे के लिए कितना पैसा बन सकता है?
       </div>
       <div style={{position: 'absolute', left: 60, top: 166, width: 960, opacity: subtitleProgress, fontSize: 24, lineHeight: '34px', fontWeight: 500, color: COLORS.muted}}>
-        ₹1.20 Lakh Total Investment · Historical Trailing CAGR
+        ₹2.16 Lakh Total Investment · Historical Trailing CAGR
       </div>
       {FUNDS.map((fund, index) => <FundCard key={fund.rank} fund={fund} index={index} frame={frame}/>)}
       <div style={{
@@ -77,8 +77,8 @@ export const MainScene: React.FC = () => {
         opacity: payoffProgress, transform: `translateY(${interpolate(payoffProgress, [0, 1], [16, 0])}px)`,
         display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: 7,
       }}>
-        <div style={{fontSize: 30, lineHeight: '39px', fontWeight: 700, color: '#FFFFFF'}}>10% Yearly Step-Up से 15 साल में ₹10 Lakh+ Corpus!</div>
-        <div style={{fontSize: 21, lineHeight: '28px', fontWeight: 500, color: '#E5E7EB'}}>Save this for your child's future</div>
+        <div style={{fontSize: 30, lineHeight: '39px', fontWeight: 700, color: '#FFFFFF'}}>18 साल में अनुमानित Corpus: ₹8.91L से ₹14.56L तक</div>
+        <div style={{fontSize: 21, lineHeight: '28px', fontWeight: 500, color: '#E5E7EB'}}>₹1,000 की SIP · हर महीने · 18 साल</div>
       </div>
       <div style={{position: 'absolute', left: 58, top: 1080, width: 964, textAlign: 'center', fontSize: 18, lineHeight: '28px', color: COLORS.muted}}>
         Illustrative projection based on historical CAGR · Not investment advice
