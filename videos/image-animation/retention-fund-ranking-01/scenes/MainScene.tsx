@@ -13,11 +13,11 @@ type FundRow = {
 };
 
 const FUNDS: FundRow[] = [
-  {rank: '01', name: 'Motilal Oswal Midcap Fund', cagr: '18.6%', corpusLakhs: 3.19, barRatio: 1},
-  {rank: '02', name: 'Parag Parikh Flexi Cap Fund', cagr: '17.8%', corpusLakhs: 3.06, barRatio: 0.95},
-  {rank: '03', name: 'Nippon India Growth Fund', cagr: '16.5%', corpusLakhs: 2.85, barRatio: 0.89},
-  {rank: '04', name: 'Mirae Asset Large & Midcap', cagr: '15.2%', corpusLakhs: 2.66, barRatio: 0.83},
   {rank: '05', name: "HDFC Children's Gift Fund", cagr: '14.1%', corpusLakhs: 2.51, barRatio: 0.78},
+  {rank: '04', name: 'Mirae Asset Large & Midcap', cagr: '15.2%', corpusLakhs: 2.66, barRatio: 0.83},
+  {rank: '03', name: 'Nippon India Growth Fund', cagr: '16.5%', corpusLakhs: 2.85, barRatio: 0.89},
+  {rank: '02', name: 'Parag Parikh Flexi Cap Fund', cagr: '17.8%', corpusLakhs: 3.06, barRatio: 0.95},
+  {rank: '01', name: 'Motilal Oswal Midcap Fund', cagr: '18.6%', corpusLakhs: 3.19, barRatio: 1},
 ];
 
 const STARTS = [24, 54, 84, 114, 144];
