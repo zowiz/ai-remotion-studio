@@ -57,6 +57,14 @@ export const Root: React.FC = () => {
         height={1400}
       />
       <Composition
+        id="RetentionFundRanking"
+        component={RetentionFundRankingScene}
+        durationInFrames={540}
+        fps={30}
+        width={1080}
+        height={1400}
+      />
+      <Composition
         id="SipOneCroreMilestones"
         component={SipMilestonesScene}
         durationInFrames={540}
