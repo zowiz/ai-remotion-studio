@@ -62,7 +62,7 @@ export const MainScene: React.FC = () => {
   return (
     <AbsoluteFill style={{backgroundColor: COLORS.paper, color: COLORS.brandBlack, fontFamily: FONT_FAMILIES.english}}>
       <Background asset="backgrounds/studio-background.webp" fallbackColor={COLORS.paper}/>
-      {STARTS.map((start, i) => <Sequence key={i} from={start}><Audio src={staticFile('sfx/soft-pop.wav')} volume={0.14}/></Sequence>)}
+      {STARTS.map((start, i) => <Sequence key={i} from={start}><Audio src={staticFile('sfx/retention-card-click.mp3')} volume={0.14}/></Sequence>)}
       <Sequence from={210}><Audio src={staticFile('sfx/soft-chime.wav')} volume={0.24}/></Sequence>
       <Sequence from={330}><Audio src={staticFile('sfx/soft-whoosh.wav')} volume={0.18}/></Sequence>
       <div style={{position: 'absolute', left: 58, top: 54, width: 964, opacity: titleProgress, transform: `translateY(${interpolate(titleProgress, [0, 1], [12, 0])}px)`, fontSize: 45, lineHeight: '56px', fontWeight: 700, letterSpacing: -0.7}}>
