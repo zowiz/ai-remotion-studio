@@ -4,5 +4,5 @@ export const videoConfig = {
   width: 1080,
   height: 1400,
   fps: 30,
-  durationInFrames: 540,
+  durationInFrames: 570,
 } as const;

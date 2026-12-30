@@ -52,7 +52,7 @@ const FundCard:React.FC<{fund:Fund;index:number;frame:number}>=({fund,index,fram
     </div>
   </div>;
 };
-export const MainScene:React.FC=()=>{
+const MainAnimation:React.FC=()=>{
   const frame=useCurrentFrame();
   const title=interpolate(frame,[0,18],[0,1],{extrapolateRight:'clamp'});
   const subtitle=interpolate(frame,[8,25],[0,1],{extrapolateRight:'clamp'});
@@ -78,5 +78,19 @@ export const MainScene:React.FC=()=>{
     <div style={{position:'absolute',left:58,top:1160,width:964,textAlign:'center',opacity:takeaway,color:COLORS.muted,fontFamily:FONT_FAMILIES.hindi,fontSize:18,lineHeight:'28px',fontWeight:500}}>
       यह historical performance पर आधारित illustrative projection है, investment advice नहीं। Past returns भविष्य की guarantee नहीं हैं।
     </div>
+  </AbsoluteFill>;
+};
+
+export const MainScene:React.FC=()=>{
+  const frame=useCurrentFrame();
+  const slide=interpolate(frame,[30,42],[0,-1400],{extrapolateLeft:'clamp',extrapolateRight:'clamp',easing:Easing.inOut(Easing.cubic)});
+  return <AbsoluteFill style={{backgroundColor:COLORS.paper,overflow:'hidden'}}>
+    <Sequence from={30}><MainAnimation/></Sequence>
+    <AbsoluteFill style={{transform:`translateY(${slide}px)`,backgroundColor:COLORS.paper}}>
+      <Background asset="backgrounds/studio-background.webp" fallbackColor={COLORS.paper}/>
+      <div style={{position:'absolute',left:80,right:80,top:0,bottom:0,display:'flex',alignItems:'center',justifyContent:'center',textAlign:'center',fontFamily:FONT_FAMILIES.hindi,fontSize:68,lineHeight:'88px',fontWeight:800,letterSpacing:-1.2,color:COLORS.brandBlack}}>
+        AI boom का फायदा उठाना है? Top 5 AI & Tech Funds, कहाँ बन सकता है सबसे ज्यादा पैसा।
+      </div>
+    </AbsoluteFill>
   </AbsoluteFill>;
 };
