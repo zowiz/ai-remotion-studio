@@ -43,12 +43,12 @@ const FundCard:React.FC<{fund:Fund;index:number;frame:number}>=({fund,index,fram
         <div style={{fontFamily:FONT_FAMILIES.english,fontSize:25,lineHeight:'32px',fontWeight:700,color:COLORS.brandBlack,whiteSpace:'nowrap',overflow:'hidden',textOverflow:'ellipsis'}}>{fund.name}</div>
       </div>
       <div style={{width:175,flexShrink:0,textAlign:'right'}}>
-        <div style={{fontSize:30,lineHeight:'34px',fontWeight:700,color:fund.color}}>{fund.value}</div>
+        <div style={{fontSize:30,lineHeight:'34px',fontWeight:700,color:COLORS.brandGreen}}>{fund.value}</div>
         <div style={{fontSize:18,lineHeight:'24px',color:COLORS.muted}}>CAGR: {fund.cagr}</div>
       </div>
     </div>
     <div style={{position:'absolute',left:87,right:22,bottom:13,height:9,borderRadius:8,overflow:'hidden',background:'#E9EDF0'}}>
-      <div style={{width:`${fund.multiple/2.21*fill*100}%`,height:'100%',borderRadius:8,background:fund.color}}/>
+      <div style={{width:`${fund.multiple/2.21*fill*100}%`,height:'100%',borderRadius:8,background:COLORS.brandGreen}}/>
     </div>
   </div>;
 };
