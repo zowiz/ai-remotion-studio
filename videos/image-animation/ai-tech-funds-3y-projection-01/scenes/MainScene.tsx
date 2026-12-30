@@ -68,7 +68,7 @@ export const MainScene:React.FC=()=>{
       AI boom का फायदा उठाना है? Top 5 AI & Tech Funds, कहाँ बन सकता है सबसे ज्यादा पैसा।
     </div>
     <div style={{position:'absolute',left:60,top:165,width:960,opacity:subtitle,color:COLORS.muted,fontFamily:FONT_FAMILIES.hindi,fontSize:22,lineHeight:'32px',fontWeight:500}}>
-      3-Year Trailing CAGR · Direct Growth · ₹1 Lakh Lump Sum · Dec 2026
+      पिछले 3 साल के रिटर्न के हिसाब से ₹1 लाख की अनुमानित वैल्यू
     </div>
     {FUNDS.map((fund,index)=><FundCard key={fund.rank} fund={fund} index={index} frame={frame}/>)}
     <div style={{position:'absolute',left:58,top:965,width:964,height:160,boxSizing:'border-box',padding:'18px 28px',borderRadius:22,border:`2px solid ${COLORS.dataRed}`,background:COLORS.dataRed,opacity:1,transform:`translateX(${interpolate(frame,[220,250],[1050,0],{extrapolateLeft:'clamp',extrapolateRight:'clamp',easing:Easing.out(Easing.cubic)})}px)`,display:'flex',flexDirection:'column',alignItems:'center',justifyContent:'center',gap:10,textAlign:'center',color:'#FFFFFF'}}>
