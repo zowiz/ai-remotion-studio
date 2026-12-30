@@ -92,7 +92,7 @@ export const MainScene: React.FC = () => {
       ))}
       <Sequence from={210}><Audio src={staticFile('sfx/soft-chime.wav')} volume={0.24}/></Sequence>
       <div style={{position: 'absolute', left: 58, top: 54, width: 964, opacity: titleProgress, transform: `translateY(${interpolate(titleProgress, [0, 1], [12, 0])}px)`, fontSize: 45, lineHeight: '56px', fontWeight: 700, letterSpacing: -0.7}}>
-        सिर्फ ₹1,000/माह SIP से 18 साल में बच्चे के लिए कितना पैसा बन सकता है?
+        सिर्फ ₹1,000/माह की SIP से अगले 18 सालो में आपके बच्चे के लिए कितना पैसा बन सकता है?
       </div>
       <div style={{position: 'absolute', left: 60, top: 166, width: 960, opacity: subtitleProgress, fontSize: 24, lineHeight: '34px', fontWeight: 500, color: COLORS.muted}}>
         ₹2.16 Lakh Total Investment · Historical Trailing CAGR
