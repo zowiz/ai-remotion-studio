@@ -105,8 +105,9 @@ export const MainScene: React.FC = () => {
         opacity: payoffVisible, transform: `translateY(${interpolate(frame - 210, [0, 30], [475, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.out(Easing.cubic)})}px)`,
         display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: 7,
       }}>
-        <div style={{fontSize: 30, lineHeight: '39px', fontWeight: 700, color: '#FFFFFF'}}>18 साल में अनुमानित Corpus: ₹8.91L से ₹14.56L तक</div>
-        <div style={{fontSize: 21, lineHeight: '28px', fontWeight: 500, color: '#E5E7EB'}}>₹1,000 की SIP · हर महीने · 18 साल</div>
+        <div style={{fontSize: 28, lineHeight: '38px', fontWeight: 500, color: '#FFFFFF'}}>
+          <span style={{fontWeight: 800}}>18 साल में ₹8.91L से ₹14.56L तक</span> का फंड बन सकता है। सही समय पे शुरुआत करे, क्युकी टाइम ही सबसे बड़ा Factor है।
+        </div>
       </div>
       <div style={{position: 'absolute', left: 58, top: 1080, width: 964, textAlign: 'center', fontSize: 18, lineHeight: '28px', color: COLORS.muted}}>
         Illustrative projection based on historical CAGR · Not investment advice
