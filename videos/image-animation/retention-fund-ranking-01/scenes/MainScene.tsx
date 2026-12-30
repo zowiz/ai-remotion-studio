@@ -20,7 +20,7 @@ const FUNDS: FundRow[] = [
   {rank: '01', name: 'Motilal Oswal Midcap Fund', cagr: '18.6%', corpusLakhs: 14.56, barRatio: 1},
 ];
 
-const STARTS = [24, 105, 186, 267, 348];
+const STARTS = [24, 60, 96, 132, 168];
 const CARD_HEIGHT = 124;
 const CARD_GAP = 12;
 const STACK_CENTER_Y = 650;
