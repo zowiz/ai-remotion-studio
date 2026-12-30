@@ -51,7 +51,7 @@ const FundCard: React.FC<{fund: FundRow; index: number; frame: number}> = ({fund
   const fill = interpolate(localFrame, [20, 52], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.out(Easing.quad)});
   const corpus = (fund.corpusLakhs * fill).toFixed(2);
   const y = getCardY(index, frame);
-  const slideFromTop = interpolate(localFrame, [0, 20], [220, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.out(Easing.cubic)});
+  const slideFromTop = interpolate(localFrame, [0, 20], [-220, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.out(Easing.cubic)});
   return (
     <div style={{
       position: 'absolute', left: 58, top: y, width: 964, height: CARD_HEIGHT,
