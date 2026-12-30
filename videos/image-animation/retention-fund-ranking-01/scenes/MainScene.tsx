@@ -95,7 +95,7 @@ export const MainScene: React.FC = () => {
         सिर्फ ₹1,000/माह की SIP से अगले 18 सालो में आपके बच्चे के लिए कितना पैसा बन सकता है?
       </div>
       <div style={{position: 'absolute', left: 60, top: 166, width: 960, opacity: subtitleProgress, fontSize: 24, lineHeight: '34px', fontWeight: 500, color: COLORS.muted}}>
-        ₹2.16 Lakh Total Investment · Historical Trailing CAGR
+        SIP द्वारा आपका कुल निवेश <strong>₹2.16 Lakh</strong>। Past performance, भविष्य की गारंटी नहीं है।
       </div>
       {FUNDS.map((fund, index) => <FundCard key={fund.rank} fund={fund} index={index} frame={frame}/>)}
       <div style={{
