@@ -80,7 +80,7 @@ export const MainScene: React.FC = () => {
   const frame = useCurrentFrame();
   const titleProgress = interpolate(frame, [0, 18], [0, 1], {extrapolateRight: 'clamp'});
   const subtitleProgress = interpolate(frame, [8, 25], [0, 1], {extrapolateRight: 'clamp'});
-  const payoffProgress = interpolate(frame - 210, [0, 36], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.out(Easing.bounce)});
+  const payoffVisible = frame >= 210 ? 1 : 0;
   return (
     <AbsoluteFill style={{backgroundColor: COLORS.paper, color: COLORS.brandBlack, fontFamily: FONT_FAMILIES.english}}>
       <Background asset="backgrounds/studio-background.webp" fallbackColor={COLORS.paper}/>
@@ -102,7 +102,7 @@ export const MainScene: React.FC = () => {
         position: 'absolute', left: 58, top: 925, width: 964, height: 118, boxSizing: 'border-box',
         padding: '18px 24px', borderRadius: 20, border: `2px solid ${COLORS.dataRed}`,
         backgroundColor: COLORS.dataRed,
-        opacity: payoffProgress, transform: `translateY(${interpolate(frame - 210, [0, 18, 27, 36], [230, -12, 5, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.out(Easing.cubic)})}px)`,
+        opacity: payoffVisible, transform: `translateY(${interpolate(frame - 210, [0, 30], [475, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.out(Easing.cubic)})}px)`,
         display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: 7,
       }}>
         <div style={{fontSize: 30, lineHeight: '39px', fontWeight: 700, color: '#FFFFFF'}}>18 साल में अनुमानित Corpus: ₹8.91L से ₹14.56L तक</div>
