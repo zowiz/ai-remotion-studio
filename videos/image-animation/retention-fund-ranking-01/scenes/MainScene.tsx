@@ -23,7 +23,7 @@ const FUNDS: FundRow[] = [
 const STARTS = [24, 60, 96, 132, 168];
 const CARD_HEIGHT = 124;
 const CARD_GAP = 12;
-const STACK_CENTER_Y = 650;
+const STACK_CENTER_Y = 570;
 
 const getStackTop = (visibleCount: number) =>
   STACK_CENTER_Y - (visibleCount * CARD_HEIGHT + (visibleCount - 1) * CARD_GAP) / 2;
@@ -99,10 +99,10 @@ export const MainScene: React.FC = () => {
       </div>
       {FUNDS.map((fund, index) => <FundCard key={fund.rank} fund={fund} index={index} frame={frame}/>)}
       <div style={{
-        position: 'absolute', left: 58, top: 945, width: 964, height: 118, boxSizing: 'border-box',
+        position: 'absolute', left: 58, top: 925, width: 964, height: 118, boxSizing: 'border-box',
         padding: '18px 24px', borderRadius: 20, border: `2px solid ${COLORS.dataRed}`,
         backgroundColor: COLORS.dataRed,
-        opacity: payoffProgress, transform: `translateY(${interpolate(frame - 210, [0, 36], [190, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.out(Easing.bounce)})}px)`,
+        opacity: payoffProgress, transform: `translateY(${interpolate(frame - 210, [0, 18, 27, 36], [230, -12, 5, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.out(Easing.cubic)})}px)`,
         display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: 7,
       }}>
         <div style={{fontSize: 30, lineHeight: '39px', fontWeight: 700, color: '#FFFFFF'}}>18 साल में अनुमानित Corpus: ₹8.91L से ₹14.56L तक</div>
