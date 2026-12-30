@@ -80,7 +80,7 @@ export const MainScene: React.FC = () => {
   const frame = useCurrentFrame();
   const titleProgress = interpolate(frame, [0, 18], [0, 1], {extrapolateRight: 'clamp'});
   const subtitleProgress = interpolate(frame, [8, 25], [0, 1], {extrapolateRight: 'clamp'});
-  const payoffProgress = interpolate(frame - 420, [0, 24], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.out(Easing.cubic)});
+  const payoffProgress = interpolate(frame - 210, [0, 36], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.out(Easing.bounce)});
   return (
     <AbsoluteFill style={{backgroundColor: COLORS.paper, color: COLORS.brandBlack, fontFamily: FONT_FAMILIES.english}}>
       <Background asset="backgrounds/studio-background.webp" fallbackColor={COLORS.paper}/>
@@ -90,7 +90,7 @@ export const MainScene: React.FC = () => {
           <Sequence from={start + 20}><Audio src={staticFile('sfx/soft-whoosh.wav')} volume={0.18}/></Sequence>
         </React.Fragment>
       ))}
-      <Sequence from={420}><Audio src={staticFile('sfx/soft-chime.wav')} volume={0.24}/></Sequence>
+      <Sequence from={210}><Audio src={staticFile('sfx/soft-chime.wav')} volume={0.24}/></Sequence>
       <div style={{position: 'absolute', left: 58, top: 54, width: 964, opacity: titleProgress, transform: `translateY(${interpolate(titleProgress, [0, 1], [12, 0])}px)`, fontSize: 45, lineHeight: '56px', fontWeight: 700, letterSpacing: -0.7}}>
         सिर्फ ₹1,000/माह SIP से 18 साल में बच्चे के लिए कितना पैसा बन सकता है?
       </div>
@@ -102,7 +102,7 @@ export const MainScene: React.FC = () => {
         position: 'absolute', left: 58, top: 945, width: 964, height: 118, boxSizing: 'border-box',
         padding: '18px 24px', borderRadius: 20, border: `2px solid ${COLORS.dataRed}`,
         backgroundColor: COLORS.dataRed,
-        opacity: payoffProgress, transform: `translateY(${interpolate(payoffProgress, [0, 1], [16, 0])}px)`,
+        opacity: payoffProgress, transform: `translateY(${interpolate(frame - 210, [0, 36], [190, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.out(Easing.bounce)})}px)`,
         display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: 7,
       }}>
         <div style={{fontSize: 30, lineHeight: '39px', fontWeight: 700, color: '#FFFFFF'}}>18 साल में अनुमानित Corpus: ₹8.91L से ₹14.56L तक</div>
