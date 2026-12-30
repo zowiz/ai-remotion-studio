@@ -56,15 +56,14 @@ export const MainScene:React.FC=()=>{
   const frame=useCurrentFrame();
   const title=interpolate(frame,[0,18],[0,1],{extrapolateRight:'clamp'});
   const subtitle=interpolate(frame,[8,25],[0,1],{extrapolateRight:'clamp'});
-  const takeaway=interpolate(frame,[330,350],[0,1],{extrapolateLeft:'clamp',extrapolateRight:'clamp'});
-  const red=frame>=390;
+  const takeaway=interpolate(frame,[220,250],[0,1],{extrapolateLeft:'clamp',extrapolateRight:'clamp',easing:Easing.out(Easing.cubic)});
   return <AbsoluteFill style={{backgroundColor:COLORS.paper,color:COLORS.brandBlack,fontFamily:FONT_FAMILIES.english}}>
     <Background asset="backgrounds/studio-background.webp" fallbackColor={COLORS.paper}/>
     {STARTS.map((start,i)=><React.Fragment key={i}>
       <Sequence from={start}><Audio src={staticFile('sfx/retention-card-click.mp3')} volume={0.18}/></Sequence>
       <Sequence from={start+20}><Audio src={staticFile('sfx/soft-whoosh.wav')} volume={0.16}/></Sequence>
     </React.Fragment>)}
-    <Sequence from={330}><Audio src={staticFile('sfx/soft-whoosh.wav')} volume={0.18}/><Audio src={staticFile('sfx/soft-chime.wav')} volume={0.28}/><Audio src={staticFile('sfx/soft-pop.wav')} volume={0.16}/></Sequence>
+    <Sequence from={220}><Audio src={staticFile('sfx/soft-whoosh.wav')} volume={0.18}/><Audio src={staticFile('sfx/soft-chime.wav')} volume={0.28}/><Audio src={staticFile('sfx/soft-pop.wav')} volume={0.16}/></Sequence>
     <div style={{position:'absolute',left:58,top:48,width:964,opacity:title,transform:`translateY(${interpolate(title,[0,1],[12,0])}px)`,fontFamily:FONT_FAMILIES.hindi,fontSize:43,lineHeight:'54px',fontWeight:700,letterSpacing:-0.7}}>
       AI boom का फायदा उठाना है? Top 5 AI & Tech Funds, कहाँ बन सकता है सबसे ज्यादा पैसा।
     </div>
@@ -72,9 +71,9 @@ export const MainScene:React.FC=()=>{
       3-Year Trailing CAGR · Direct Growth · ₹1 Lakh Lump Sum · Dec 2026
     </div>
     {FUNDS.map((fund,index)=><FundCard key={fund.rank} fund={fund} index={index} frame={frame}/>)}
-    <div style={{position:'absolute',left:58,top:965,width:964,height:160,boxSizing:'border-box',padding:'18px 28px',borderRadius:22,border:`2px solid ${red?COLORS.dataRed:'#DDE2E7'}`,background:red?COLORS.dataRed:COLORS.card,opacity:takeaway,transform:`translateY(${interpolate(takeaway,[0,1],[12,0])}px)`,display:'flex',flexDirection:'column',alignItems:'center',justifyContent:'center',gap:10,textAlign:'center',color:red?'#FFFFFF':COLORS.brandBlack}}>
+    <div style={{position:'absolute',left:58,top:965,width:964,height:160,boxSizing:'border-box',padding:'18px 28px',borderRadius:22,border:`2px solid ${COLORS.dataRed}`,background:COLORS.dataRed,opacity:1,transform:`translateX(${interpolate(frame,[220,250],[1050,0],{extrapolateLeft:'clamp',extrapolateRight:'clamp',easing:Easing.out(Easing.cubic)})}px)`,display:'flex',flexDirection:'column',alignItems:'center',justifyContent:'center',gap:10,textAlign:'center',color:'#FFFFFF'}}>
       <div style={{fontFamily:FONT_FAMILIES.hindi,fontSize:31,lineHeight:'40px',fontWeight:700}}>The Takeaway</div>
-      <div style={{fontFamily:FONT_FAMILIES.hindi,fontSize:24,lineHeight:'34px',fontWeight:red?700:500}}>AI और Technology का long-term impact बड़ा हो सकता है, लेकिन सिर्फ एक thematic fund के पीछे भागने की गलती न करें — disciplined asset allocation पर फोकस करें।</div>
+      <div style={{fontFamily:FONT_FAMILIES.hindi,fontSize:24,lineHeight:'34px',fontWeight:700}}>AI और Technology का long-term impact बड़ा हो सकता है, लेकिन सिर्फ एक thematic fund के पीछे भागने की गलती न करें — disciplined asset allocation पर फोकस करें।</div>
     </div>
     <div style={{position:'absolute',left:58,top:1160,width:964,textAlign:'center',opacity:takeaway,color:COLORS.muted,fontFamily:FONT_FAMILIES.hindi,fontSize:18,lineHeight:'28px',fontWeight:500}}>
       यह historical performance पर आधारित illustrative projection है, investment advice नहीं। Past returns भविष्य की guarantee नहीं हैं।

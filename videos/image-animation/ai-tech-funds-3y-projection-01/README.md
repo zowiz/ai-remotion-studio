@@ -25,7 +25,7 @@ Values are calculated as ₹1,00,000 × (1 + CAGR)^3 and rounded to two decimal 
 
 - Five cards enter sequentially from above and settle into a vertically centered stack.
 - Each card's value bar fills after its entrance.
-- Takeaway panel appears at 11 seconds and turns red with white bold text at 13 seconds.
+- Immediately after the fifth card's progress bar completes (around 7.3 seconds), the takeaway panel slides in from the right, already red with bold white text. No colour transition.
 - Uses existing shared studio background, theme, and SFX. No shared studio infrastructure is modified.
 
 ## Disclaimer
