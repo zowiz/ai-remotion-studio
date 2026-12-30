@@ -64,7 +64,7 @@ export const MainScene: React.FC = () => {
       {STARTS.map((start, i) => <Sequence key={i} from={start}><Audio src={staticFile('sfx/retention-card-click.mp3')} volume={0.14}/></Sequence>)}
       <Sequence from={210}><Audio src={staticFile('sfx/soft-chime.wav')} volume={0.24}/></Sequence>
       <div style={{position: 'absolute', left: 58, top: 54, width: 964, opacity: titleProgress, transform: `translateY(${interpolate(titleProgress, [0, 1], [12, 0])}px)`, fontSize: 45, lineHeight: '56px', fontWeight: 700, letterSpacing: -0.7}}>
-        ₹1,000/माह SIP से 10 साल में कितना Fund?
+        सिर्फ ₹1,000/माह SIP से 18 साल में बच्चे के लिए कितना पैसा बन सकता है?
       </div>
       <div style={{position: 'absolute', left: 60, top: 166, width: 960, opacity: subtitleProgress, fontSize: 24, lineHeight: '34px', fontWeight: 500, color: COLORS.muted}}>
         ₹1.20 Lakh Total Investment · Historical Trailing CAGR
