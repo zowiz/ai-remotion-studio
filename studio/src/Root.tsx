@@ -3,6 +3,7 @@ import {Composition} from 'remotion';
 import {StudioSample} from './scenes/StudioSample';
 import {MainScene} from '../../videos/image-animation/5y-investment-ranking-01/scenes/MainScene';
 import {MainScene as SipMilestonesScene} from '../../videos/image-animation/sip-1-crore-milestones-01/scenes/MainScene';
+import {MainScene as RetentionFundRankingScene} from '../../videos/image-animation/retention-fund-ranking-01/scenes/MainScene';
 import {MainScene as InvestmentPerformanceScene} from '../../videos/image-animation/2026-investment-performance-01/scenes/MainScene';
 import {MainScene as SipLongTermGrowthScene} from '../../videos/image-animation/sip-5000-long-term-growth-01/scenes/MainScene';
 import {MainScene as Sip2000LongTermGrowthScene} from '../../videos/image-animation/sip-2000-long-term-growth-01/scenes/MainScene';
