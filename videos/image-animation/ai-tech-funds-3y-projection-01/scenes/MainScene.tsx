@@ -36,8 +36,7 @@ const FundCard:React.FC<{fund:Fund;index:number;frame:number}>=({fund,index,fram
   const entrance=interpolate(local,[0,20],[0,1],{extrapolateLeft:'clamp',extrapolateRight:'clamp',easing:Easing.out(Easing.cubic)});
   const fill=interpolate(local,[20,52],[0,1],{extrapolateLeft:'clamp',extrapolateRight:'clamp',easing:Easing.out(Easing.quad)});
   const slide=interpolate(local,[0,20],[-210,0],{extrapolateLeft:'clamp',extrapolateRight:'clamp',easing:Easing.out(Easing.cubic)});
-  const border=frame>=180+index*30?fund.color:'#DDE2E7';
-  return <div style={{position:'absolute',left:58,top:cardY(index,frame),width:964,height:CARD_H,boxSizing:'border-box',padding:'15px 22px 13px',background:'#FFFFFF',border:`2px solid ${border}`,borderRadius:22,opacity:entrance,transform:`translateY(${slide}px)`}}>
+  return <div style={{position:'absolute',left:58,top:cardY(index,frame),width:964,height:CARD_H,boxSizing:'border-box',padding:'15px 22px 13px',background:'#FFFFFF',border:'2px solid #DDE2E7',borderRadius:22,opacity:entrance,transform:`translateY(${slide}px)`}}>
     <div style={{display:'flex',alignItems:'center',justifyContent:'space-between',gap:12}}>
       <div style={{display:'flex',alignItems:'center',gap:15,minWidth:0,flex:1}}>
         <div style={{width:50,height:48,flexShrink:0,borderRadius:12,background:'#E9EEF3',display:'flex',alignItems:'center',justifyContent:'center',color:COLORS.brandBlack,fontSize:23,fontWeight:700}}>{fund.rank}</div>
@@ -65,7 +64,6 @@ export const MainScene:React.FC=()=>{
       <Sequence from={start}><Audio src={staticFile('sfx/retention-card-click.mp3')} volume={0.18}/></Sequence>
       <Sequence from={start+20}><Audio src={staticFile('sfx/soft-whoosh.wav')} volume={0.16}/></Sequence>
     </React.Fragment>)}
-    {FUNDS.map((fund,i)=><Sequence key={fund.rank} from={180+i*30}><Audio src={staticFile('sfx/soft-chime.wav')} volume={0.20}/></Sequence>)}
     <Sequence from={330}><Audio src={staticFile('sfx/soft-whoosh.wav')} volume={0.18}/><Audio src={staticFile('sfx/soft-chime.wav')} volume={0.28}/><Audio src={staticFile('sfx/soft-pop.wav')} volume={0.16}/></Sequence>
     <div style={{position:'absolute',left:58,top:48,width:964,opacity:title,transform:`translateY(${interpolate(title,[0,1],[12,0])}px)`,fontFamily:FONT_FAMILIES.hindi,fontSize:43,lineHeight:'54px',fontWeight:700,letterSpacing:-0.7}}>
       AI boom का फायदा उठाना है? Top 5 AI & Tech Funds, कहाँ बन सकता है सबसे ज्यादा पैसा।

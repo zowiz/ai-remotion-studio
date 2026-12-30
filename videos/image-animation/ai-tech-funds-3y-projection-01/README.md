@@ -25,7 +25,6 @@ Values are calculated as ₹1,00,000 × (1 + CAGR)^3 and rounded to two decimal 
 
 - Five cards enter sequentially from above and settle into a vertically centered stack.
 - Each card's value bar fills after its entrance.
-- Starting at 6 seconds, card borders highlight in rank order with synchronized soft chimes.
 - Takeaway panel appears at 11 seconds and turns red with white bold text at 13 seconds.
 - Uses existing shared studio background, theme, and SFX. No shared studio infrastructure is modified.
 
