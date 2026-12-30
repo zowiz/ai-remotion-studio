@@ -20,21 +20,44 @@ const FUNDS: FundRow[] = [
   {rank: '01', name: 'Motilal Oswal Midcap Fund', cagr: '18.6%', corpusLakhs: 14.56, barRatio: 1},
 ];
 
-const STARTS = [24, 54, 84, 114, 144];
+const STARTS = [24, 105, 186, 267, 348];
+const CARD_HEIGHT = 124;
+const CARD_GAP = 12;
+const STACK_CENTER_Y = 650;
+
+const getStackTop = (visibleCount: number) =>
+  STACK_CENTER_Y - (visibleCount * CARD_HEIGHT + (visibleCount - 1) * CARD_GAP) / 2;
+
+const getCardY = (index: number, frame: number) => {
+  const arrival = STARTS[index];
+  if (frame < arrival) return getStackTop(1) + 180;
+  let y = getStackTop(index + 1);
+  for (let count = index + 1; count < STARTS.length; count++) {
+    const shiftStart = STARTS[count];
+    if (frame < shiftStart) break;
+    const previousY = getStackTop(count) + (count - 1 - index) * (CARD_HEIGHT + CARD_GAP);
+    const nextY = getStackTop(count + 1) + (count - index) * (CARD_HEIGHT + CARD_GAP);
+    const progress = interpolate(frame, [shiftStart, shiftStart + 20], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.out(Easing.cubic)});
+    y = previousY + (nextY - previousY) * progress;
+  }
+  return y;
+};
 
 const FundCard: React.FC<{fund: FundRow; index: number; frame: number}> = ({fund, index, frame}) => {
   const localFrame = frame - STARTS[index];
   const entrance = interpolate(localFrame, [0, 20], [0, 1], {
     extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.out(Easing.cubic),
   });
-  const fill = interpolate(localFrame, [8, 38], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+  const fill = interpolate(localFrame, [20, 52], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.out(Easing.quad)});
   const corpus = (fund.corpusLakhs * fill).toFixed(2);
+  const y = getCardY(index, frame);
+  const slideFromTop = interpolate(localFrame, [0, 20], [220, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.out(Easing.cubic)});
   return (
     <div style={{
-      position: 'absolute', left: 58, top: 245 + index * 137, width: 964, height: 124,
+      position: 'absolute', left: 58, top: y, width: 964, height: CARD_HEIGHT,
       boxSizing: 'border-box', padding: '17px 22px 14px',
       backgroundColor: '#FFFFFF', border: '2px solid #DDE2E7', borderRadius: 22,
-      opacity: entrance, transform: `translateY(${interpolate(entrance, [0, 1], [14, 0])}px)`,
+      opacity: entrance, transform: `translateY(${slideFromTop}px)`,
     }}>
       <div style={{display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 16}}>
         <div style={{display: 'flex', alignItems: 'center', gap: 16, minWidth: 0, flex: 1}}>
@@ -61,8 +84,12 @@ export const MainScene: React.FC = () => {
   return (
     <AbsoluteFill style={{backgroundColor: COLORS.paper, color: COLORS.brandBlack, fontFamily: FONT_FAMILIES.english}}>
       <Background asset="backgrounds/studio-background.webp" fallbackColor={COLORS.paper}/>
-      {STARTS.map((start, i) => <Sequence key={i} from={start}><Audio src={staticFile('sfx/retention-card-click.mp3')} volume={0.14}/></Sequence>)}
-      <Sequence from={210}><Audio src={staticFile('sfx/soft-chime.wav')} volume={0.24}/></Sequence>
+      {STARTS.map((start, i) => (
+        <React.Fragment key={i}>
+          <Sequence from={start}><Audio src={staticFile('sfx/retention-card-click.mp3')} volume={0.18}/></Sequence>
+          <Sequence from={start + 20}><Audio src={staticFile('sfx/soft-whoosh.wav')} volume={0.18}/></Sequence>
+        </React.Fragment>
+      ))}
       <div style={{position: 'absolute', left: 58, top: 54, width: 964, opacity: titleProgress, transform: `translateY(${interpolate(titleProgress, [0, 1], [12, 0])}px)`, fontSize: 45, lineHeight: '56px', fontWeight: 700, letterSpacing: -0.7}}>
         सिर्फ ₹1,000/माह SIP से 18 साल में बच्चे के लिए कितना पैसा बन सकता है?
       </div>
