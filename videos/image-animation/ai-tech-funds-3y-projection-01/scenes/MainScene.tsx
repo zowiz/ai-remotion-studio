@@ -6,11 +6,11 @@ import {FONT_FAMILIES} from '../../../../studio/src/theme/typography';
 
 type Fund = {rank:string;name:string;cagr:string;value:string;multiple:number;color:string};
 const FUNDS: Fund[] = [
-  {rank:'01',name:'Edelweiss US Technology Equity FoF',cagr:'30.19%',value:'₹2.21L',multiple:2.21,color:COLORS.dataRed},
-  {rank:'02',name:'Mirae Asset Global AI & Technology FoF',cagr:'28.86%',value:'₹2.14L',multiple:2.14,color:COLORS.dataOrange},
-  {rank:'03',name:'Motilal Oswal Nasdaq 100 FoF',cagr:'27.35%',value:'₹2.07L',multiple:2.07,color:COLORS.dataAmber},
-  {rank:'04',name:'DSP US Equity Omni FoF',cagr:'18.52%',value:'₹1.67L',multiple:1.67,color:COLORS.dataBlue},
   {rank:'05',name:'SBI Technology Opportunities Fund',cagr:'6.75%',value:'₹1.22L',multiple:1.22,color:COLORS.brandGreen},
+  {rank:'04',name:'DSP US Equity Omni FoF',cagr:'18.52%',value:'₹1.67L',multiple:1.67,color:COLORS.dataBlue},
+  {rank:'03',name:'Motilal Oswal Nasdaq 100 FoF',cagr:'27.35%',value:'₹2.07L',multiple:2.07,color:COLORS.dataAmber},
+  {rank:'02',name:'Mirae Asset Global AI & Technology FoF',cagr:'28.86%',value:'₹2.14L',multiple:2.14,color:COLORS.dataOrange},
+  {rank:'01',name:'Edelweiss US Technology Equity FoF',cagr:'30.19%',value:'₹2.21L',multiple:2.21,color:COLORS.dataRed},
 ];
 const STARTS=[24,60,96,132,168];
 const CARD_H=116;
