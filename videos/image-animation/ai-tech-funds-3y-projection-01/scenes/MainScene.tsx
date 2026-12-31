@@ -6,9 +6,9 @@ import {FONT_FAMILIES} from '../../../../studio/src/theme/typography';
 
 type Fund = {rank:string;name:string;cagr:string;value:string;multiple:string;accent:string};
 const FUNDS: Fund[] = [
-  {rank:'01',name:'Mirae Asset NYSE FANG+ ETF Fund of Fund',cagr:'45.08%',value:'₹3.05 Lakh',multiple:'3.05×',accent:'#DC2626'},
-  {rank:'02',name:'Mirae Asset S&P 500 Top 50 ETF Fund of Fund',cagr:'33.65%',value:'₹2.39 Lakh',multiple:'2.39×',accent:'#EA580C'},
-  {rank:'03',name:'Motilal Oswal Nasdaq 100 Fund of Fund',cagr:'26.77%',value:'₹2.04 Lakh',multiple:'2.04×',accent:'#D97706'},
+  {rank:'01',name:'Mirae Asset NYSE FANG+ ETF Fund of Fund Direct',cagr:'45.08%',value:'₹3.05 Lakh',multiple:'3.05×',accent:'#DC2626'},
+  {rank:'02',name:'Mirae Asset S&P 500 Top 50 ETF Fund of Fund Direct',cagr:'33.65%',value:'₹2.39 Lakh',multiple:'2.39×',accent:'#EA580C'},
+  {rank:'03',name:'Motilal Oswal Nasdaq 100 Fund of Fund Direct',cagr:'26.77%',value:'₹2.04 Lakh',multiple:'2.04×',accent:'#D97706'},
 ];
 const PAGE_FRAMES=120;
 const Page:React.FC<{start:number;children:React.ReactNode}>=({start,children})=>{
