@@ -1,5 +1,5 @@
 import React from 'react';
-import {AbsoluteFill, Easing, interpolate, useCurrentFrame} from 'remotion';
+import {AbsoluteFill, Audio, Easing, interpolate, Sequence, staticFile, useCurrentFrame} from 'remotion';
 import {Background} from '../../../../studio/src/shared/Background';
 import {COLORS} from '../../../../studio/src/theme/colors';
 import {FONT_FAMILIES} from '../../../../studio/src/theme/typography';
@@ -16,7 +16,7 @@ const Page:React.FC<{start:number;children:React.ReactNode}>=({start,children})=
   const local=frame-start;
   const opacity=interpolate(local,[0,10,PAGE_FRAMES-10,PAGE_FRAMES],[0,1,1,0],{extrapolateLeft:'clamp',extrapolateRight:'clamp'});
   const y=interpolate(local,[0,18],[34,0],{extrapolateLeft:'clamp',extrapolateRight:'clamp',easing:Easing.out(Easing.cubic)});
-  return <AbsoluteFill style={{opacity,transform:`translateY(${y}px)`}}>{children}</AbsoluteFill>;
+  return <AbsoluteFill style={{opacity,transform:`translateY(${y}px)`}}><Sequence from={start} durationInFrames={30}><Audio src={staticFile('sfx/retention-card-click.mp3')} volume={0.55}/></Sequence>{children}</AbsoluteFill>;
 };
 const Shell:React.FC<{children:React.ReactNode}>=({children})=><AbsoluteFill style={{backgroundColor:COLORS.paper,color:COLORS.brandBlack,fontFamily:FONT_FAMILIES.english,overflow:'hidden'}}><Background asset="backgrounds/studio-background.webp" fallbackColor={COLORS.paper}/>{children}</AbsoluteFill>;
 
