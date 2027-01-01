@@ -46,9 +46,9 @@ export const MainScene:React.FC=()=>{
       <div style={{position:'absolute',left:112,right:112,top:676,textAlign:'center',fontFamily:FONT_FAMILIES.hindi,fontSize:48,lineHeight:'62px',fontWeight:600,color:COLORS.muted}}>3 Global Mutual Funds जिन्होंने 3 साल में पैसा 2 गुना से ज्यादा किया</div>
       <div style={{position:'absolute',left:168,right:168,top:941,padding:'22px 28px',borderRadius:24,background:'#FFFFFF',border:'2px solid #DDE2E7',textAlign:'center',fontFamily:FONT_FAMILIES.hindi,fontSize:28,fontWeight:700}}>₹1 लाख का कितना बना?</div>
     </Shell></Page>
-    <FundPage fund={FUNDS[0]} start={PAGE_FRAMES}/>
+    <FundPage fund={FUNDS[2]} start={PAGE_FRAMES}/>
     <FundPage fund={FUNDS[1]} start={PAGE_FRAMES*2}/>
-    <FundPage fund={FUNDS[2]} start={PAGE_FRAMES*3}/>
+    <FundPage fund={FUNDS[0]} start={PAGE_FRAMES*3}/>
     <Page start={PAGE_FRAMES*4}><Shell>
       <div style={{position:'absolute',left:81,right:81,top:200,textAlign:'center',fontFamily:FONT_FAMILIES.hindi,fontSize:50,lineHeight:'67px',fontWeight:800}}>Returns तो बड़े है,<br/>लेकिन Risk भी बड़ा है।</div>
       <div style={{position:'absolute',left:92,right:92,top:435,padding:'42px 34px',borderRadius:28,background:COLORS.dataRed,color:'#FFFFFF',textAlign:'center',fontFamily:FONT_FAMILIES.hindi,fontSize:41,lineHeight:'57px',fontWeight:800}}>सिर्फ पिछले returns देखकर निवेश न करें। Diversification और risk समझना ज़रूरी है।</div>
