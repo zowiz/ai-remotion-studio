@@ -44,7 +44,7 @@ export const MainScene:React.FC=()=>{
   return <AbsoluteFill style={{backgroundColor:COLORS.paper,overflow:'hidden'}}>
     <Page start={0}><Shell>
       <div style={{position:'absolute',left:85,right:95,top:300,textAlign:'center',fontFamily:FONT_FAMILIES.hindi,fontSize:90,lineHeight:'115px',fontWeight:800,letterSpacing:-1.2}}>3 साल में पैसा<br/><span style={{color:COLORS.brandGreen}}>3 गुना तक!</span></div>
-      <div style={{position:'absolute',left:112,right:125,top:600,textAlign:'center',fontFamily:FONT_FAMILIES.hindi,fontSize:37,lineHeight:'53px',fontWeight:600,color:COLORS.muted}}>3 Global Mutual Funds जिन्होंने 3 साल में पैसा 2 गुना से ज्यादा किया</div>
+      <div style={{position:'absolute',left:112,right:125,top:600,textAlign:'center',fontFamily:FONT_FAMILIES.hindi,fontSize:48,lineHeight:'62px',fontWeight:600,color:COLORS.muted}}>3 Global Mutual Funds जिन्होंने 3 साल में पैसा 2 गुना से ज्यादा किया</div>
       <div style={{position:'absolute',left:168,right:188,top:865,padding:'22px 28px',borderRadius:24,background:'#FFFFFF',border:'2px solid #DDE2E7',textAlign:'center',fontFamily:FONT_FAMILIES.hindi,fontSize:28,fontWeight:700}}>₹1 लाख का कितना बना?</div>
     </Shell></Page>
     <FundPage fund={FUNDS[0]} start={PAGE_FRAMES}/>
