@@ -32,7 +32,7 @@ const FundPage:React.FC<{fund:Fund;start:number}>=({fund,start})=>{
   const frame=useCurrentFrame();
   const local=frame-start;
   const reveal=interpolate(local,[8,28],[0,1],{extrapolateLeft:'clamp',extrapolateRight:'clamp',easing:Easing.out(Easing.cubic)});
-  const valueProgress=interpolate(local,[34,96],[0,1],{extrapolateLeft:'clamp',extrapolateRight:'clamp',easing:Easing.out(Easing.cubic)});
+  const valueProgress=interpolate(local,[34,78],[0,1],{extrapolateLeft:'clamp',extrapolateRight:'clamp',easing:Easing.out(Easing.cubic)});
   const growingValue=Math.round(100000+(fund.illustrativeValue-100000)*valueProgress);
   const formattedValue=growingValue.toLocaleString('en-IN');
   return <Page start={start}><Shell>
