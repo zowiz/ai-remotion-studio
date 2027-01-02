@@ -12,13 +12,13 @@ const FUNDS:Fund[]=[
 ];
 const PAGE_FRAMES=120;
 
-const Page:React.FC<{start:number;children:React.ReactNode}>=({start,children})=>{
+const Page:React.FC<{start:number;children:React.ReactNode;playClick?:boolean}>=({start,children,playClick=true})=>{
   const frame=useCurrentFrame();
   const local=frame-start;
   const opacity=interpolate(local,[0,10,PAGE_FRAMES-10,PAGE_FRAMES],[0,1,1,0],{extrapolateLeft:'clamp',extrapolateRight:'clamp'});
   const y=interpolate(local,[0,18],[34,0],{extrapolateLeft:'clamp',extrapolateRight:'clamp',easing:Easing.out(Easing.cubic)});
   return <AbsoluteFill style={{opacity,transform:`translateY(${y}px)`}}>
-    <Sequence from={start} durationInFrames={30}><Audio src={staticFile('sfx/retention-card-click.mp3')} volume={1}/></Sequence>
+    {playClick && <Sequence from={start} durationInFrames={30}><Audio src={staticFile('sfx/retention-card-click.mp3')} volume={1}/></Sequence>}
     {children}
   </AbsoluteFill>;
 };
@@ -53,7 +53,7 @@ const FundPage:React.FC<{fund:Fund;start:number}>=({fund,start})=>{
 
 export const MainScene:React.FC=()=>(
   <AbsoluteFill style={{backgroundColor:COLORS.paper,overflow:'hidden'}}>
-    <Page start={0}><Shell>
+    <Page start={0} playClick={false}><Shell>
       <div style={{position:'absolute',left:80,right:80,top:355,textAlign:'center',fontFamily:FONT_FAMILIES.hindi,fontSize:78,lineHeight:'104px',fontWeight:900}}>2026 के Top 3<br/><span style={{color:COLORS.brandGreen}}>Large Cap Funds</span><br/>कौन से रहे?</div>
       <div style={{position:'absolute',left:120,right:120,top:850,padding:'25px 28px',borderRadius:24,background:'#FFFFFF',border:'2px solid #DDE2E7',textAlign:'center',fontFamily:FONT_FAMILIES.hindi,fontSize:34,fontWeight:700}}>2026 Returns · Groww Report</div>
     </Shell></Page>
