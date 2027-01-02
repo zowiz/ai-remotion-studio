@@ -55,7 +55,7 @@ export const MainScene:React.FC=()=>(
     <FundPage fund={FUNDS[2]} start={PAGE_FRAMES*3}/>
     <Page start={PAGE_FRAMES*4}><Shell>
       <div style={{position:'absolute',left:90,right:90,top:250,textAlign:'center',fontFamily:FONT_FAMILIES.hindi,fontSize:58,lineHeight:'78px',fontWeight:900}}>Past returns अच्छे हो सकते हैं,<br/><span style={{color:COLORS.brandGreen}}>लेकिन future की guarantee नहीं।</span></div>
-      <div style={{position:'absolute',left:100,right:100,top:670,textAlign:'center',fontFamily:FONT_FAMILIES.hindi,fontSize:38,lineHeight:'56px',fontWeight:700}}>सिर्फ पिछले returns देखकर fund न चुनें। Risk और अपने goals भी समझें।</div>
+      <div style={{position:'absolute',left:100,right:100,top:580,textAlign:'center',fontFamily:FONT_FAMILIES.hindi,fontSize:76,lineHeight:'92px',fontWeight:700}}>सिर्फ पिछले returns देखकर fund न चुनें। Risk और अपने goals भी समझें।</div>
       <div style={{position:'absolute',left:90,right:90,top:1040,textAlign:'center',fontFamily:FONT_FAMILIES.hindi,fontSize:25,lineHeight:'37px',color:COLORS.muted}}>Source: Groww · “2026 Top Performing Mutual Funds” report. Returns as displayed in the supplied report image. The image does not specify the exact period-end date or plan type. Funds shown are not recommendations. Past performance does not guarantee future returns.</div>
     </Shell></Page>
   </AbsoluteFill>
