@@ -21,7 +21,7 @@ export const Root: React.FC = () => {
       <Composition
         id="LargeCapFunds2026"
         component={LargeCapFunds2026Scene}
-        durationInFrames={600}
+        durationInFrames={510}
         fps={30}
         width={1080}
         height={1400}

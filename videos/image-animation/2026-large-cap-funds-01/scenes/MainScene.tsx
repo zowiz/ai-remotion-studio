@@ -57,10 +57,10 @@ export const MainScene:React.FC=()=>(
       <div style={{position:'absolute',left:80,right:80,top:355,textAlign:'center',fontFamily:FONT_FAMILIES.hindi,fontSize:78,lineHeight:'104px',fontWeight:900}}>2026 के Top 3<br/><span style={{color:COLORS.brandGreen}}>Large Cap Funds</span><br/>कौन से रहे?</div>
       <div style={{position:'absolute',left:120,right:120,top:850,padding:'25px 28px',borderRadius:24,background:'#FFFFFF',border:'2px solid #DDE2E7',textAlign:'center',fontFamily:FONT_FAMILIES.hindi,fontSize:34,fontWeight:700}}>2026 Returns · Groww Report</div>
     </Shell></Page>
-    <FundPage fund={FUNDS[0]} start={PAGE_FRAMES}/>
-    <FundPage fund={FUNDS[1]} start={PAGE_FRAMES*2}/>
-    <FundPage fund={FUNDS[2]} start={PAGE_FRAMES*3}/>
-    <Page start={PAGE_FRAMES*4}><Shell>
+    <FundPage fund={FUNDS[0]} start={30}/>
+    <FundPage fund={FUNDS[1]} start={30+PAGE_FRAMES}/>
+    <FundPage fund={FUNDS[2]} start={30+PAGE_FRAMES*2}/>
+    <Page start={30+PAGE_FRAMES*3}><Shell>
       <div style={{position:'absolute',left:90,right:90,top:250,textAlign:'center',fontFamily:FONT_FAMILIES.hindi,fontSize:58,lineHeight:'78px',fontWeight:900}}>Past returns अच्छे हो सकते हैं,<br/><span style={{color:COLORS.brandGreen}}>लेकिन future की guarantee नहीं।</span></div>
       <div style={{position:'absolute',left:100,right:100,top:580,textAlign:'center',fontFamily:FONT_FAMILIES.hindi,fontSize:76,lineHeight:'92px',fontWeight:700}}>सिर्फ पिछले returns देखकर fund न चुनें। Risk और अपने goals भी समझें।</div>
       <div style={{position:'absolute',left:90,right:90,top:1040,textAlign:'center',fontFamily:FONT_FAMILIES.hindi,fontSize:25,lineHeight:'37px',color:COLORS.muted}}>Source: Groww · “2026 Top Performing Mutual Funds” report. Returns as displayed in the supplied report image; exact period-end date and plan type are not specified. ₹1 lakh values are illustrative calculations using the reported returns, not actual NAV-based investment outcomes. Funds shown are not recommendations. Past performance does not guarantee future returns.</div>
