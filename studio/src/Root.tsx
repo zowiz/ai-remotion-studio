@@ -16,10 +16,19 @@ import {MainScene as TopFiveSectorsScene} from '../../videos/image-animation/202
 import {MainScene as LargeCapFunds2026Scene} from '../../videos/image-animation/2026-large-cap-funds-01/scenes/MainScene';
 import {MainScene as MidCapFunds2026Scene} from '../../videos/image-animation/2026-mid-cap-funds-01/scenes/MainScene';
 import {MainScene as SmallCapFunds2026Scene} from '../../videos/image-animation/2026-small-cap-funds-01/scenes/MainScene';
+import {MainScene as MultiCapFunds2026Scene} from '../../videos/image-animation/2026-multi-cap-funds-01/scenes/MainScene';
 
 export const Root: React.FC = () => {
   return (
     <>
+      <Composition
+        id="MultiCapFunds2026"
+        component={MultiCapFunds2026Scene}
+        durationInFrames={510}
+        fps={30}
+        width={1080}
+        height={1400}
+      />
       <Composition
         id="SmallCapFunds2026"
         component={SmallCapFunds2026Scene}
