@@ -39,13 +39,13 @@ const FundPage:React.FC<{fund:Fund;start:number}>=({fund,start})=>{
     <div style={{position:'absolute',left:76,right:76,top:190,textAlign:'center',fontFamily:FONT_FAMILIES.hindi,fontSize:34,fontWeight:800,color:COLORS.muted}}>2026 के Top 3 Large Cap Funds</div>
     <div style={{position:'absolute',left:80,right:80,top:365,textAlign:'center',fontSize:100,lineHeight:'112px',fontWeight:900,color:fund.accent,opacity:reveal}}>#{fund.rank}</div>
     <div style={{position:'absolute',left:85,right:85,top:535,textAlign:'center',fontFamily:FONT_FAMILIES.english,fontSize:61,lineHeight:'76px',fontWeight:800,opacity:reveal}}>{fund.name}</div>
-    <div style={{position:'absolute',left:100,right:100,top:735,height:205,borderRadius:30,background:'#FFFFFF',border:'2px solid #DDE2E7',display:'flex',flexDirection:'column',alignItems:'center',justifyContent:'center',gap:8,opacity:reveal}}>
-      <div style={{fontFamily:FONT_FAMILIES.hindi,fontSize:30,color:COLORS.muted}}>2026 Return</div>
-      <div style={{fontSize:96,lineHeight:'104px',fontWeight:900,color:fund.accent}}>{fund.returnValue}</div>
-    </div>
-    <div style={{position:'absolute',left:100,right:100,top:975,height:190,borderRadius:30,background:'#FFFFFF',border:`2px solid ${fund.accent}`,display:'flex',flexDirection:'column',alignItems:'center',justifyContent:'center',gap:7,opacity:reveal}}>
+    <div style={{position:'absolute',left:100,right:100,top:735,height:190,borderRadius:30,background:'#FFFFFF',border:`2px solid ${fund.accent}`,display:'flex',flexDirection:'column',alignItems:'center',justifyContent:'center',gap:7,opacity:reveal}}>
       <div style={{fontFamily:FONT_FAMILIES.hindi,fontSize:29,color:COLORS.muted}}>₹1 लाख की illustrative value</div>
       <div style={{fontSize:76,lineHeight:'86px',fontWeight:900,color:fund.accent}}>₹{formattedValue}</div>
+    </div>
+    <div style={{position:'absolute',left:100,right:100,top:975,height:205,borderRadius:30,background:'#FFFFFF',border:'2px solid #DDE2E7',display:'flex',flexDirection:'column',alignItems:'center',justifyContent:'center',gap:8,opacity:reveal}}>
+      <div style={{fontFamily:FONT_FAMILIES.hindi,fontSize:30,color:COLORS.muted}}>2026 Return</div>
+      <div style={{fontSize:96,lineHeight:'104px',fontWeight:900,color:fund.accent}}>{fund.returnValue}</div>
     </div>
     <div style={{position:'absolute',left:90,right:90,top:1210,textAlign:'center',fontFamily:FONT_FAMILIES.hindi,fontSize:25,lineHeight:'35px',color:COLORS.muted}}>Groww की 2026 Top Performing Mutual Funds report के अनुसार</div>
   </Shell></Page>;
