@@ -6,8 +6,8 @@ import {FONT_FAMILIES} from '../../../../studio/src/theme/typography';
 
 type Fund = {rank:string;name:string;returnValue:string;accent:string};
 const FUNDS:Fund[]=[
-  {rank:'03',name:'Bandhan Largecap',returnValue:'+5.28%',accent:'#D97706'},
-  {rank:'02',name:'Invesco India Largecap',returnValue:'+9.39%',accent:'#EA580C'},
+  {rank:'03',name:'Bandhan Largecap',returnValue:'+5.28%',accent:COLORS.brandGreen},
+  {rank:'02',name:'Invesco India Largecap',returnValue:'+9.39%',accent:COLORS.brandGreen},
   {rank:'01',name:'Taurus Largecap',returnValue:'+12.44%',accent:'#16A34A'},
 ];
 const PAGE_FRAMES=120;
@@ -54,7 +54,7 @@ export const MainScene:React.FC=()=>(
     <FundPage fund={FUNDS[1]} start={PAGE_FRAMES*2}/>
     <FundPage fund={FUNDS[2]} start={PAGE_FRAMES*3}/>
     <Page start={PAGE_FRAMES*4}><Shell>
-      <div style={{position:'absolute',left:90,right:90,top:250,textAlign:'center',fontFamily:FONT_FAMILIES.hindi,fontSize:58,lineHeight:'78px',fontWeight:900}}>Past returns अच्छे हो सकते हैं,<br/><span style={{color:COLORS.dataRed}}>लेकिन future की guarantee नहीं।</span></div>
+      <div style={{position:'absolute',left:90,right:90,top:250,textAlign:'center',fontFamily:FONT_FAMILIES.hindi,fontSize:58,lineHeight:'78px',fontWeight:900}}>Past returns अच्छे हो सकते हैं,<br/><span style={{color:COLORS.brandGreen}}>लेकिन future की guarantee नहीं।</span></div>
       <div style={{position:'absolute',left:100,right:100,top:670,textAlign:'center',fontFamily:FONT_FAMILIES.hindi,fontSize:38,lineHeight:'56px',fontWeight:700}}>सिर्फ पिछले returns देखकर fund न चुनें। Risk और अपने goals भी समझें।</div>
       <div style={{position:'absolute',left:90,right:90,top:1040,textAlign:'center',fontFamily:FONT_FAMILIES.hindi,fontSize:25,lineHeight:'37px',color:COLORS.muted}}>Source: Groww · “2026 Top Performing Mutual Funds” report. Returns as displayed in the supplied report image. The image does not specify the exact period-end date or plan type. Funds shown are not recommendations. Past performance does not guarantee future returns.</div>
     </Shell></Page>
